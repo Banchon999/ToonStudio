@@ -121,12 +121,25 @@ def _hex(color) -> Optional[str]:
     return str(color)
 
 
+def _base_family(item) -> str:
+    """The family the item's text is set in, for measuring and fallback.
+
+    The item's own `font_family` (the one chosen, saved with the page), not the
+    document's default font. The two agree on a freshly rendered item, but a
+    page loaded back from a project is restored from HTML whose `<body>` names
+    Qt's default face ("Sans Serif"), and that becomes the default font. Skia
+    measured each line in it: narrower than Sarabun, so the last word of a
+    line ("ล่ะ") was pushed past the box and cut off — after every reload or
+    page change, until the box was widened by hand.
+    """
+    family = (getattr(item, "font_family", "") or "").strip()
+    return family or item.document().defaultFont().family()
+
+
 def spec_for_item(item) -> TextRenderSpec:
     """Read a TextBlockItem's visual state into a Qt-free description."""
-    document_font = item.document().defaultFont()
-
     style = TextStyle(
-        font_family=document_font.family(),
+        font_family=_base_family(item),
         # pointSizeF is -1 when the font was set in pixels; the item always
         # sets points, and font_size is the value the rest of the app agrees on.
         font_size=float(item.font_size),
@@ -235,7 +248,7 @@ def can_paint(item) -> bool:
         return False
     families = {getattr(item, "font_family", "") or ""}
     try:
-        families.add(item.document().defaultFont().family())
+        families.add(_base_family(item))
         text = _plain_text(item)
         families.update(run.font_family for run in _char_runs(item, text) if run.font_family)
     except Exception:
