@@ -17,8 +17,16 @@ name: Build Windows App (Full - EasyOCR and PaddleOCR-VL)
 
 on:
   workflow_dispatch:
+    inputs:
+      attach_to:
+        description: "Also attach the Full zip and installer to this existing release tag (e.g. v3.5.1). Leave empty to only build."
+        required: false
+        default: ""
   # release.yml builds the release's full download with this same workflow.
   workflow_call:
+
+permissions:
+  contents: write
 
 jobs:
   build-windows-full:
@@ -231,3 +239,19 @@ jobs:
             dist/ToonStudio-Windows-x86_64-full-Setup.exe
           if-no-files-found: error
           retention-days: 30
+
+      # For a release that went out without the Full build (it is optional:
+      # 3.5.1's failed on a new transformers dependency), run this workflow by
+      # hand with the release's tag, as build-macos-dmg.yml does for the DMG.
+      # Only the files are added; the notes are left as they are.
+      - name: Attach to an existing release
+        if: github.event_name == 'workflow_dispatch' && inputs.attach_to != ''
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ inputs.attach_to }}
+        run: |
+          gh release view "$TAG" >/dev/null
+          gh release upload "$TAG" dist/ToonStudio-Windows-x86_64-full.zip dist/ToonStudio-Windows-x86_64-full-Setup.exe --clobber
+          gh release view "$TAG" --json assets --jq '.assets[].name'
