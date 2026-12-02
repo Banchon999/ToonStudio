@@ -113,8 +113,10 @@ jobs:
   # the macOS job was cancelled after 15 minutes in the queue without ever
   # getting a runner, while every other job had passed — and the release,
   # which waited on all three, was skipped. A release now goes out once the
-  # tests and the Windows and Linux builds pass; a DMG that did not build is
-  # added later by build-macos-dmg.yml with attach_to: vX.Y.Z.
+  # tests and the Windows and Linux builds pass. A DMG or Full build that did
+  # not build used to be added afterwards (attach_to: vX.Y.Z); since 3.5.1 the
+  # repository publishes immutable releases, which take no files once
+  # published, so what is missing here waits for the next release.
   publish:
     needs: [check, tests, windows, windows_full, linux, macos]
     if: >-
@@ -138,7 +140,7 @@ jobs:
           ls dist/ToonStudio-Windows-x86_64-Setup.exe dist/ToonStudio-Windows-x86_64.zip dist/ToonStudio-Linux-x86_64.tar.gz
           dmg=dist/ToonStudio-macOS-arm64.dmg
           if [ ! -f "$dmg" ]; then
-            echo "::warning::no macOS DMG (macos job: ${{ needs.macos.result }}) - add it later with build-macos-dmg.yml, attach_to: ${{ needs.check.outputs.tag }}"
+            echo "::warning::no macOS DMG (macos job: ${{ needs.macos.result }}) - with immutable releases on it cannot be added afterwards; it comes with the next release"
             dmg=""
           fi
           full=dist/ToonStudio-Windows-x86_64-full.zip
