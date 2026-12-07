@@ -132,25 +132,37 @@ def _get_cached_connection(file_name: str) -> tuple[sqlite3.Connection, threadin
         return conn, lock
 
 
+def _close_when_idle(cached) -> None:
+    """Close a connection once no one is using it.
+
+    Taken out of the cache first and closed outside ``_CONN_CACHE_LOCK``: a
+    save holding the connection's lock may still need the cache (to read a
+    lazy blob) before it lets go.
+    """
+    conn, lock = cached
+    with lock:
+        conn.close()
+
+
 def close_cached_connection(file_name: str | None = None) -> None:
     with _CONN_CACHE_LOCK:
         if file_name:
             db_key = os.path.abspath(file_name)
             cached = _CONN_CACHE.pop(db_key, None)
-            if cached is not None:
-                conn, _ = cached
-                conn.close()
-            with _LAZY_BLOB_LOCK:
-                stale_paths = [p for p, (mapped_db, _) in _LAZY_BLOBS_BY_PATH.items() if mapped_db == db_key]
-                for path in stale_paths:
-                    _LAZY_BLOBS_BY_PATH.pop(path, None)
-            return
-
-        for conn, _ in _CONN_CACHE.values():
-            conn.close()
-        _CONN_CACHE.clear()
+            closing = [cached] if cached is not None else []
+        else:
+            db_key = None
+            closing = list(_CONN_CACHE.values())
+            _CONN_CACHE.clear()
+    for cached in closing:
+        _close_when_idle(cached)
     with _LAZY_BLOB_LOCK:
-        _LAZY_BLOBS_BY_PATH.clear()
+        if db_key is None:
+            _LAZY_BLOBS_BY_PATH.clear()
+            return
+        stale_paths = [p for p, (mapped_db, _) in _LAZY_BLOBS_BY_PATH.items() if mapped_db == db_key]
+        for path in stale_paths:
+            _LAZY_BLOBS_BY_PATH.pop(path, None)
 
 
 def remap_project_file_path(old_file_name: str, new_file_name: str) -> None:
@@ -252,231 +264,239 @@ def save_state_to_proj_file_v2(comic_translate: "ComicTranslate", file_name: str
     else:
         conn, conn_lock = _get_cached_connection(db_path)
 
-    # Track which hashes have been written in this save so we don't re-read
-    # the same file twice, but do NOT hold the payload bytes in memory.
-    _written_blob_hashes: set[str] = set()
-    fingerprint_updates: dict[str, tuple[int, int, str]] = {}
-    image_id_counter = 0
-    image_path_to_id: dict[str, int] = {}
-    unique_images: dict[int, dict[str, str]] = {}
-
-    image_data_references: dict[str, int] = {}
-    image_files_references: dict[str, int] = {}
-    in_memory_history_references: dict[str, list[int]] = {}
-    image_history_references: dict[str, list[int]] = {}
-    image_patches_references: dict[str, list[dict]] = {}
-
-    def add_blob_if_needed(path: str, kind: str) -> str:
-        abs_path = os.path.abspath(path)
-        with _LAZY_BLOB_LOCK:
-            lazy_mapped = _LAZY_BLOBS_BY_PATH.get(abs_path)
-        if lazy_mapped is not None:
-            _, lazy_hash = lazy_mapped
-            blob_exists = conn.execute(
-                "SELECT 1 FROM blobs WHERE hash = ? LIMIT 1",
-                (lazy_hash,),
-            ).fetchone()
-            if blob_exists:
-                try:
-                    stat = os.stat(path)
-                    fingerprint_updates[path] = (
-                        int(stat.st_size),
-                        int(stat.st_mtime_ns),
-                        lazy_hash,
-                    )
-                except OSError:
-                    pass
-                _written_blob_hashes.add(lazy_hash)
-                return lazy_hash
-
-        if not ensure_lazy_blob_materialized(path):
-            ensure_prepared_path_materialized(path)
-        stat = os.stat(path)
-        size = int(stat.st_size)
-        mtime_ns = int(stat.st_mtime_ns)
-
-        cached = conn.execute(
-            """
-            SELECT hash FROM source_fingerprints
-            WHERE path = ? AND size = ? AND mtime_ns = ?
-            """,
-            (path, size, mtime_ns),
-        ).fetchone()
-        if cached and cached[0]:
-            blob_hash = str(cached[0])
-            blob_exists = conn.execute(
-                "SELECT 1 FROM blobs WHERE hash = ? LIMIT 1",
-                (blob_hash,),
-            ).fetchone()
-            if blob_exists:
-                return blob_hash
-
-        # Fast path: if this file was materialised from a project blob we
-        # already know the content-hash without reading the file.  Verify the
-        # blob still exists in the DB and return immediately.
-        payload = _read_file_bytes(path)
-        blob_hash = _sha256_bytes(payload)
-        if blob_hash not in _written_blob_hashes:
-            ext = os.path.splitext(path)[1].lower()
-            # Stream directly to DB — avoids holding all payloads in memory.
-            conn.execute(
-                "INSERT OR IGNORE INTO blobs(hash, kind, ext, size, data) VALUES(?, ?, ?, ?, ?)",
-                (blob_hash, kind, ext, len(payload), sqlite3.Binary(payload)),
-            )
-            _written_blob_hashes.add(blob_hash)
-        fingerprint_updates[path] = (size, mtime_ns, blob_hash)
-        return blob_hash
-
-    def assign_image_id(path: str) -> int:
-        nonlocal image_id_counter
-        if path in image_path_to_id:
-            return image_path_to_id[path]
-
-        image_id = image_id_counter
-        image_id_counter += 1
-        image_path_to_id[path] = image_id
-        blob_hash = add_blob_if_needed(path, "image")
-        unique_images[image_id] = {"hash": blob_hash, "name": os.path.basename(path)}
-        return image_id
-
-    for file_path, history in comic_translate.in_memory_history.items():
-        in_memory_history_references[file_path] = []
-        for idx, _img in enumerate(history):
-            path = comic_translate.image_history[file_path][idx]
-            image_id = assign_image_id(path)
-            if idx == comic_translate.current_history_index.get(file_path, 0):
-                image_data_references[file_path] = image_id
-            in_memory_history_references[file_path].append(image_id)
-
-    for file_path in comic_translate.image_files:
-        image_id = assign_image_id(file_path)
-        image_files_references[file_path] = image_id
-
-        if file_path in comic_translate.image_history:
-            image_history_references[file_path] = []
-            for history_path in comic_translate.image_history[file_path]:
-                hist_id = assign_image_id(history_path)
-                image_history_references[file_path].append(hist_id)
-
-    for page_path, patch_list in comic_translate.image_patches.items():
-        image_patches_references[page_path] = []
-        for patch in patch_list:
-            src_png = patch["png_path"]
-            blob_hash = add_blob_if_needed(src_png, "patch")
-            image_patches_references[page_path].append(
-                {
-                    "bbox": patch["bbox"],
-                    "png_hash": blob_hash,
-                    "hash": patch["hash"],
-                    "object_id": patch.get("object_id") or new_object_id(),
-                    **({"layer": patch["layer"]} if patch.get("layer") else {}),
-                }
-            )
-
-    page_paths = list(
-        dict.fromkeys(
-            list(comic_translate.image_files)
-            + list(comic_translate.image_states.keys())
-            + list(image_history_references.keys())
-            + list(in_memory_history_references.keys())
-            + list(image_patches_references.keys())
-        )
-    )
-
-    page_rows: dict[str, bytes] = {}
-    for page_path in page_paths:
-        row_payload = {
-            "image_state": comic_translate.image_states.get_page_state(page_path, {}),
-            "image_file_ref": image_files_references.get(page_path),
-            "image_data_ref": image_data_references.get(page_path),
-            "image_history_refs": image_history_references.get(page_path, []),
-            "in_memory_history_refs": in_memory_history_references.get(page_path, []),
-            "patches": image_patches_references.get(page_path, []),
-        }
-        page_rows[page_path] = msgpack.packb(row_payload, default=encoder.encode, use_bin_type=True)
-
-    manifest = {
-        "current_image_index": comic_translate.curr_img_idx,
-        "original_image_files": comic_translate.image_files,
-        "current_history_index": comic_translate.current_history_index,
-        "displayed_images": list(comic_translate.displayed_images),
-        "loaded_images": comic_translate.loaded_images,
-        "llm_extra_context": comic_translate.settings_page.get_llm_settings().get("extra_context", ""),
-        "webtoon_mode": comic_translate.webtoon_mode,
-        "webtoon_view_state": comic_translate.image_viewer.webtoon_view_state,
-        "unique_images": ensure_string_keys(unique_images),
-        # Only groups that differ from the default; absent in old projects.
-        "document_layers": getattr(comic_translate, "document_layers", DocumentLayers()).to_dict(),
-    }
-    manifest_blob = msgpack.packb(manifest, default=encoder.encode, use_bin_type=True)
-
-    # Serialize batch report if available
-    batch_report_blob = None
-    if hasattr(comic_translate, 'batch_report_ctrl') and comic_translate.batch_report_ctrl._latest_batch_report:
-        batch_report_blob = msgpack.packb(
-            comic_translate.batch_report_ctrl._latest_batch_report,
-            default=encoder.encode,
-            use_bin_type=True
-        )
-
+    # The whole save holds the connection's lock, from the first blob it
+    # writes to the last row: close_cached_connection (the window closing)
+    # waits for it instead of closing the connection under a worker, which
+    # crashed the process (segfault inside sqlite3).
+    conn_lock.acquire()
     try:
-        with conn_lock:
-            with conn:
+        # Track which hashes have been written in this save so we don't re-read
+        # the same file twice, but do NOT hold the payload bytes in memory.
+        _written_blob_hashes: set[str] = set()
+        fingerprint_updates: dict[str, tuple[int, int, str]] = {}
+        image_id_counter = 0
+        image_path_to_id: dict[str, int] = {}
+        unique_images: dict[int, dict[str, str]] = {}
+
+        image_data_references: dict[str, int] = {}
+        image_files_references: dict[str, int] = {}
+        in_memory_history_references: dict[str, list[int]] = {}
+        image_history_references: dict[str, list[int]] = {}
+        image_patches_references: dict[str, list[dict]] = {}
+
+        def add_blob_if_needed(path: str, kind: str) -> str:
+            abs_path = os.path.abspath(path)
+            with _LAZY_BLOB_LOCK:
+                lazy_mapped = _LAZY_BLOBS_BY_PATH.get(abs_path)
+            if lazy_mapped is not None:
+                _, lazy_hash = lazy_mapped
+                blob_exists = conn.execute(
+                    "SELECT 1 FROM blobs WHERE hash = ? LIMIT 1",
+                    (lazy_hash,),
+                ).fetchone()
+                if blob_exists:
+                    try:
+                        stat = os.stat(path)
+                        fingerprint_updates[path] = (
+                            int(stat.st_size),
+                            int(stat.st_mtime_ns),
+                            lazy_hash,
+                        )
+                    except OSError:
+                        pass
+                    _written_blob_hashes.add(lazy_hash)
+                    return lazy_hash
+
+            if not ensure_lazy_blob_materialized(path):
+                ensure_prepared_path_materialized(path)
+            stat = os.stat(path)
+            size = int(stat.st_size)
+            mtime_ns = int(stat.st_mtime_ns)
+
+            cached = conn.execute(
+                """
+                SELECT hash FROM source_fingerprints
+                WHERE path = ? AND size = ? AND mtime_ns = ?
+                """,
+                (path, size, mtime_ns),
+            ).fetchone()
+            if cached and cached[0]:
+                blob_hash = str(cached[0])
+                blob_exists = conn.execute(
+                    "SELECT 1 FROM blobs WHERE hash = ? LIMIT 1",
+                    (blob_hash,),
+                ).fetchone()
+                if blob_exists:
+                    return blob_hash
+
+            # Fast path: if this file was materialised from a project blob we
+            # already know the content-hash without reading the file.  Verify the
+            # blob still exists in the DB and return immediately.
+            payload = _read_file_bytes(path)
+            blob_hash = _sha256_bytes(payload)
+            if blob_hash not in _written_blob_hashes:
+                ext = os.path.splitext(path)[1].lower()
+                # Stream directly to DB — avoids holding all payloads in memory.
                 conn.execute(
-                    "INSERT OR REPLACE INTO meta(key, value) VALUES(?, ?)",
-                    ("project_format_version", "2"),
+                    "INSERT OR IGNORE INTO blobs(hash, kind, ext, size, data) VALUES(?, ?, ?, ?, ?)",
+                    (blob_hash, kind, ext, len(payload), sqlite3.Binary(payload)),
+                )
+                _written_blob_hashes.add(blob_hash)
+            fingerprint_updates[path] = (size, mtime_ns, blob_hash)
+            return blob_hash
+
+        def assign_image_id(path: str) -> int:
+            nonlocal image_id_counter
+            if path in image_path_to_id:
+                return image_path_to_id[path]
+
+            image_id = image_id_counter
+            image_id_counter += 1
+            image_path_to_id[path] = image_id
+            blob_hash = add_blob_if_needed(path, "image")
+            unique_images[image_id] = {"hash": blob_hash, "name": os.path.basename(path)}
+            return image_id
+
+        for file_path, history in comic_translate.in_memory_history.items():
+            in_memory_history_references[file_path] = []
+            for idx, _img in enumerate(history):
+                path = comic_translate.image_history[file_path][idx]
+                image_id = assign_image_id(path)
+                if idx == comic_translate.current_history_index.get(file_path, 0):
+                    image_data_references[file_path] = image_id
+                in_memory_history_references[file_path].append(image_id)
+
+        for file_path in comic_translate.image_files:
+            image_id = assign_image_id(file_path)
+            image_files_references[file_path] = image_id
+
+            if file_path in comic_translate.image_history:
+                image_history_references[file_path] = []
+                for history_path in comic_translate.image_history[file_path]:
+                    hist_id = assign_image_id(history_path)
+                    image_history_references[file_path].append(hist_id)
+
+        for page_path, patch_list in comic_translate.image_patches.items():
+            image_patches_references[page_path] = []
+            for patch in patch_list:
+                src_png = patch["png_path"]
+                blob_hash = add_blob_if_needed(src_png, "patch")
+                image_patches_references[page_path].append(
+                    {
+                        "bbox": patch["bbox"],
+                        "png_hash": blob_hash,
+                        "hash": patch["hash"],
+                        "object_id": patch.get("object_id") or new_object_id(),
+                        **({"layer": patch["layer"]} if patch.get("layer") else {}),
+                    }
                 )
 
-                current_manifest_row = conn.execute(
-                    "SELECT manifest_blob FROM project_manifest WHERE id = 1"
-                ).fetchone()
-                if not current_manifest_row or current_manifest_row[0] != manifest_blob:
+        page_paths = list(
+            dict.fromkeys(
+                list(comic_translate.image_files)
+                + list(comic_translate.image_states.keys())
+                + list(image_history_references.keys())
+                + list(in_memory_history_references.keys())
+                + list(image_patches_references.keys())
+            )
+        )
+
+        page_rows: dict[str, bytes] = {}
+        for page_path in page_paths:
+            row_payload = {
+                "image_state": comic_translate.image_states.get_page_state(page_path, {}),
+                "image_file_ref": image_files_references.get(page_path),
+                "image_data_ref": image_data_references.get(page_path),
+                "image_history_refs": image_history_references.get(page_path, []),
+                "in_memory_history_refs": in_memory_history_references.get(page_path, []),
+                "patches": image_patches_references.get(page_path, []),
+            }
+            page_rows[page_path] = msgpack.packb(row_payload, default=encoder.encode, use_bin_type=True)
+
+        manifest = {
+            "current_image_index": comic_translate.curr_img_idx,
+            "original_image_files": comic_translate.image_files,
+            "current_history_index": comic_translate.current_history_index,
+            "displayed_images": list(comic_translate.displayed_images),
+            "loaded_images": comic_translate.loaded_images,
+            "llm_extra_context": comic_translate.settings_page.get_llm_settings().get("extra_context", ""),
+            "webtoon_mode": comic_translate.webtoon_mode,
+            "webtoon_view_state": comic_translate.image_viewer.webtoon_view_state,
+            "unique_images": ensure_string_keys(unique_images),
+            # Only groups that differ from the default; absent in old projects.
+            "document_layers": getattr(comic_translate, "document_layers", DocumentLayers()).to_dict(),
+        }
+        manifest_blob = msgpack.packb(manifest, default=encoder.encode, use_bin_type=True)
+
+        # Serialize batch report if available
+        batch_report_blob = None
+        if hasattr(comic_translate, 'batch_report_ctrl') and comic_translate.batch_report_ctrl._latest_batch_report:
+            batch_report_blob = msgpack.packb(
+                comic_translate.batch_report_ctrl._latest_batch_report,
+                default=encoder.encode,
+                use_bin_type=True
+            )
+
+        try:
+            with conn_lock:
+                with conn:
                     conn.execute(
-                        "INSERT OR REPLACE INTO project_manifest(id, manifest_blob) VALUES(1, ?)",
-                        (sqlite3.Binary(manifest_blob),),
+                        "INSERT OR REPLACE INTO meta(key, value) VALUES(?, ?)",
+                        ("project_format_version", "2"),
                     )
 
-                existing_rows = {
-                    row[0]: row[1]
-                    for row in conn.execute("SELECT page_path, row_blob FROM page_state")
-                }
-                new_keys = set(page_rows.keys())
-                old_keys = set(existing_rows.keys())
-                for removed in old_keys - new_keys:
-                    conn.execute("DELETE FROM page_state WHERE page_path = ?", (removed,))
-
-                for page_path, row_blob in page_rows.items():
-                    old_blob = existing_rows.get(page_path)
-                    if old_blob != row_blob:
+                    current_manifest_row = conn.execute(
+                        "SELECT manifest_blob FROM project_manifest WHERE id = 1"
+                    ).fetchone()
+                    if not current_manifest_row or current_manifest_row[0] != manifest_blob:
                         conn.execute(
-                            "INSERT OR REPLACE INTO page_state(page_path, row_blob) VALUES(?, ?)",
-                            (page_path, sqlite3.Binary(row_blob)),
+                            "INSERT OR REPLACE INTO project_manifest(id, manifest_blob) VALUES(1, ?)",
+                            (sqlite3.Binary(manifest_blob),),
                         )
 
-                # Blobs are already streamed to the DB by add_blob_if_needed.
+                    existing_rows = {
+                        row[0]: row[1]
+                        for row in conn.execute("SELECT page_path, row_blob FROM page_state")
+                    }
+                    new_keys = set(page_rows.keys())
+                    old_keys = set(existing_rows.keys())
+                    for removed in old_keys - new_keys:
+                        conn.execute("DELETE FROM page_state WHERE page_path = ?", (removed,))
 
-                for src_path, (size, mtime_ns, blob_hash) in fingerprint_updates.items():
-                    conn.execute(
-                        """
-                        INSERT OR REPLACE INTO source_fingerprints(path, size, mtime_ns, hash)
-                        VALUES(?, ?, ?, ?)
-                        """,
-                        (src_path, size, mtime_ns, blob_hash),
-                    )
+                    for page_path, row_blob in page_rows.items():
+                        old_blob = existing_rows.get(page_path)
+                        if old_blob != row_blob:
+                            conn.execute(
+                                "INSERT OR REPLACE INTO page_state(page_path, row_blob) VALUES(?, ?)",
+                                (page_path, sqlite3.Binary(row_blob)),
+                            )
 
-                # Save batch report if available
-                if batch_report_blob is not None:
-                    conn.execute(
-                        "INSERT OR REPLACE INTO batch_report(id, report_blob) VALUES(1, ?)",
-                        (sqlite3.Binary(batch_report_blob),),
-                    )
-                else:
-                    # Clear batch report if none exists
-                    conn.execute("DELETE FROM batch_report WHERE id = 1")
+                    # Blobs are already streamed to the DB by add_blob_if_needed.
 
+                    for src_path, (size, mtime_ns, blob_hash) in fingerprint_updates.items():
+                        conn.execute(
+                            """
+                            INSERT OR REPLACE INTO source_fingerprints(path, size, mtime_ns, hash)
+                            VALUES(?, ?, ?, ?)
+                            """,
+                            (src_path, size, mtime_ns, blob_hash),
+                        )
+
+                    # Save batch report if available
+                    if batch_report_blob is not None:
+                        conn.execute(
+                            "INSERT OR REPLACE INTO batch_report(id, report_blob) VALUES(1, ?)",
+                            (sqlite3.Binary(batch_report_blob),),
+                        )
+                    else:
+                        # Clear batch report if none exists
+                        conn.execute("DELETE FROM batch_report WHERE id = 1")
+
+        finally:
+            if use_temp_and_replace:
+                conn.close()
     finally:
-        if use_temp_and_replace:
-            conn.close()
+        conn_lock.release()
     if use_temp_and_replace and temp_db_path is not None:
         # On disk before it takes the project's name: a rename can survive a
         # power cut that the bytes it points at did not.
