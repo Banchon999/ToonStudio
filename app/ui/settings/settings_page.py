@@ -88,6 +88,7 @@ class SettingsPage(QtWidgets.QWidget):
             checkbox.stateChanged.connect(self._mark_settings_dirty)
 
         ui.export_page.watermark_section.changed.connect(self._mark_settings_dirty)
+        ui.thai_wrap_combo.currentIndexChanged.connect(self._mark_settings_dirty)
         ui.bubble_font_combo.currentTextChanged.connect(self._mark_settings_dirty)
         ui.free_font_combo.currentTextChanged.connect(self._mark_settings_dirty)
         ui.default_outline_width_combo.currentTextChanged.connect(self._mark_settings_dirty)
@@ -223,6 +224,17 @@ class SettingsPage(QtWidgets.QWidget):
             return text_engine.QT
         return text_engine.SKIA
 
+    def get_thai_word_breaker(self) -> str:
+        """How Thai is cut into words for wrapping (render.THAI_SEGMENTERS).
+
+        ICU only when it can run here; the saved choice is kept regardless,
+        so a machine without icu4py does not overwrite it.
+        """
+        from modules.rendering.render import ICU, PYTHAINLP, icu_available
+
+        choice = self.ui.thai_wrap_combo.currentData() or PYTHAINLP
+        return ICU if choice == ICU and icu_available() else PYTHAINLP
+
     def get_ocr_padding(self) -> tuple[int, int]:
         """(percentage, minimum pixels) to expand a box by before OCR crops it."""
         return (
@@ -353,6 +365,7 @@ class SettingsPage(QtWidgets.QWidget):
                 # answers Qt when skia-python is missing, and persisting
                 # that would silently turn the preference off for good.
                 'skia_text_engine': self.ui.skia_text_checkbox.isChecked(),
+                'thai_word_breaking': self.ui.thai_wrap_combo.currentData() or 'pythainlp',
                 'free_models_when_idle': self.get_free_models_when_idle(),
                 'hd_strategy': self.get_hd_strategy_settings()
             },
@@ -562,6 +575,8 @@ class SettingsPage(QtWidgets.QWidget):
         self.ui.skia_text_checkbox.setEnabled(
             _text_engine.SKIA in _text_engine.available_engines()
         )
+        index = self.ui.thai_wrap_combo.findData(settings.value('thai_word_breaking', 'pythainlp'))
+        self.ui.thai_wrap_combo.setCurrentIndex(max(index, 0))
 
         # Load HD strategy settings
         settings.beginGroup('hd_strategy')

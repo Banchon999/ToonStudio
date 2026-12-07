@@ -39,6 +39,7 @@ jobs:
       - name: Build app with PyInstaller
         run: |
           pyinstaller --noconfirm --clean --windowed `
+            --additional-hooks-dir pyinstaller_hooks `
             --name ToonStudio `
             --icon resources/icons/icon.ico `
             --add-data "resources;resources" `
@@ -103,6 +104,28 @@ jobs:
             exit 1
           }
           Write-Output "OpenVINO self-test passed in the frozen bundle"
+
+      # Settings › Tools › Thai word breaking can choose ICU (icu4py). Its ICU
+      # DLLs sit in a folder PyInstaller does not find by itself
+      # (pyinstaller_hooks/hook-icu4py.py collects it), so the frozen exe
+      # proves Thai is actually cut into words.
+      - name: Verify ICU word breaking is bundled
+        shell: pwsh
+        run: |
+          $exe = Get-ChildItem -Path dist -Recurse -File -Filter 'ToonStudio.exe' |
+                 Select-Object -First 1
+          if (-not $exe) { Write-Error "no ToonStudio.exe in dist"; exit 1 }
+          $errFile = Join-Path $env:RUNNER_TEMP 'icu-self-test.err'
+          $proc = Start-Process -FilePath $exe.FullName `
+                                -ArgumentList '--icu-self-test' `
+                                -Wait -PassThru -NoNewWindow `
+                                -RedirectStandardError $errFile
+          $detail = if (Test-Path $errFile) { (Get-Content $errFile -Raw) } else { '' }
+          if ($proc.ExitCode -ne 0) {
+            Write-Error "the ICU self-test failed in the bundle (exit $($proc.ExitCode)): $detail"
+            exit 1
+          }
+          Write-Output "ICU self-test passed in the frozen bundle"
 
       - name: Package zip
         shell: pwsh

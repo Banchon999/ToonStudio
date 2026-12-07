@@ -248,7 +248,7 @@ def parse_reply_json(reply: str) -> dict:
     raise ReplyParseError(str(error) if error else "the reply could not be read")
 
 
-def set_texts_from_json(blk_list: list[TextBlock], json_string: str):
+def set_texts_from_json(blk_list: list[TextBlock], json_string: str) -> list[int]:
     """Fill each block's translation from the model's JSON reply.
 
     A value is either the translation itself or, when the model was asked who
@@ -256,26 +256,34 @@ def set_texts_from_json(blk_list: list[TextBlock], json_string: str):
     {"speaker": ..., "gender": ..., "translation": ...}. Both are accepted
     whatever was asked for: a model that answers in the plain shape still
     gets its translation used, it just reports no speaker.
+
+    Returns the indexes of blocks with text that the reply left without a
+    translation — its key missing, or its value empty. A missing key used to
+    leave the block's previous translation in place without a word.
     """
+    missed: list[int] = []
     translation_dict = parse_reply_json(json_string)
-    if translation_dict:
-        for idx, blk in enumerate(blk_list):
-            block_key = f"block_{idx}"
-            if block_key in translation_dict:
-                value = translation_dict[block_key]
-                if isinstance(value, dict):
-                    text = value.get("translation", value.get("text", ""))
-                    blk.translation = text if isinstance(text, str) else str(text or "")
-                    blk.speaker = " ".join(str(value.get("speaker") or "").split())
-                    blk.speaker_gender = normalise_gender(value.get("gender"))
-                else:
-                    blk.translation = value if isinstance(value, str) else str(value)
-                    blk.speaker = ""
-                    blk.speaker_gender = ""
-            else:
-                print(f"Warning: {block_key} not found in JSON string.")
-    else:
+    if not translation_dict:
         print("No JSON found in the input string.")
+    for idx, blk in enumerate(blk_list):
+        block_key = f"block_{idx}"
+        has_text = bool((blk.text or "").strip())
+        if translation_dict and block_key in translation_dict:
+            value = translation_dict[block_key]
+            if isinstance(value, dict):
+                text = value.get("translation", value.get("text", ""))
+                blk.translation = text if isinstance(text, str) else str(text or "")
+                blk.speaker = " ".join(str(value.get("speaker") or "").split())
+                blk.speaker_gender = normalise_gender(value.get("gender"))
+            else:
+                blk.translation = value if isinstance(value, str) else str(value)
+                blk.speaker = ""
+                blk.speaker_gender = ""
+            if has_text and not (blk.translation or "").strip():
+                missed.append(idx)
+        elif has_text:
+            missed.append(idx)
+    return missed
 
 def speakers_so_far(blk_list) -> str:
     """The speakers already named in blk_list, as a line for the next request.

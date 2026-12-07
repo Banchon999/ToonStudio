@@ -55,7 +55,7 @@ class SettingsPageUI(QtWidgets.QWidget):
 
         self.credential_widgets = {}
 
-        self.inpainters = ['LaMa', 'AOT', 'Smart Fill']
+        self.inpainters = ['LaMa', 'AOT', 'MI-GAN', 'Smart Fill']
         self.detectors = ['RT-DETR-v2', 'RT-DETR-v2 + Bubble Seg']
         self.ocr_engines = [
             self.tr("Default"),
@@ -170,6 +170,7 @@ class SettingsPageUI(QtWidgets.QWidget):
             # Inpainter mappings
             "LaMa": "LaMa",
             "AOT": "AOT",
+            "MI-GAN": "MI-GAN",
             "Smart Fill": "Smart Fill",
 
             # Detector mappings
@@ -258,6 +259,7 @@ class SettingsPageUI(QtWidgets.QWidget):
         self.mask_padding_spinbox = self.tools_page.mask_padding_spinbox
         self.bubble_inset_spinbox = self.tools_page.bubble_inset_spinbox
         self.skia_text_checkbox = self.tools_page.skia_text_checkbox
+        self.thai_wrap_combo = self.tools_page.thai_wrap_combo
         self.free_models_checkbox = self.tools_page.free_models_checkbox
         self.text_segmentation_checkbox = self.tools_page.text_segmentation_checkbox
         self.denoise_checkbox = self.tools_page.denoise_checkbox

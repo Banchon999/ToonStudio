@@ -63,7 +63,8 @@ class OpenRouterOCR(GPTOCR):
         headers["X-Title"] = self.TITLE
         return headers
 
-    def _get_gpt_ocr(self, base64_image: str) -> str:
+    def _post(self, content: list, max_tokens: int):
+        # Every request goes through here, the batched ones included.
         if not self.api_key:
             raise ValueError(missing_key_message())
         if not self.model:
@@ -72,4 +73,4 @@ class OpenRouterOCR(GPTOCR):
                 "Settings > Credentials > OpenRouter (for example "
                 "'google/gemini-2.5-flash-lite')."
             )
-        return super()._get_gpt_ocr(base64_image)
+        return super()._post(content, max_tokens)

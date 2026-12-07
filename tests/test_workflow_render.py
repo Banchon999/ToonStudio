@@ -58,9 +58,6 @@ class FakeLLM(BaseLLMTranslation):
     def get_system_prompt(self, source_lang, target_lang):
         return ""
 
-    def identify_speakers(self, blk_list, image):
-        return None
-
     def _perform_translation(self, user_prompt, system_prompt, image):
         blocks = json.loads(re.search(r"\{[\s\S]*\}", user_prompt.split("Translate this:")[-1]).group(0))
         return json.dumps({k: THAI for k in blocks}, ensure_ascii=False)

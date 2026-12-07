@@ -171,6 +171,10 @@ FUZZY_MIN_LATIN = 5      # "Kai"/"Kat", "gate"/"late": Latin needs more letters
 _KOREAN_PARTICLES = set("은는이가을를의에도와과로만야아께랑")
 
 
+VARIANT_PARTICLE = "particle"
+VARIANT_SPELLING = "spelling"
+
+
 def compact_key(text: str) -> str:
     """term_key with every space removed, for scripts where spacing is noise."""
     return "".join(term_key(text).split())
@@ -714,7 +718,9 @@ class GlossaryManager:
 
         Glossaries built before terms were normalised can hold the same name
         twice — most often a Korean name stored once composed and once
-        decomposed. Returns how many entries were dropped.
+        decomposed. Another spelling of a stored name (`variant_owner`) with
+        the same translation, give or take a letter, is folded into that
+        entry as an alias. Returns how many entries were dropped.
         """
         seen: set[str] = set()
         kept: list[GlossaryEntry] = []
@@ -725,8 +731,23 @@ class GlossaryManager:
             entry.source = normalize_term(entry.source)
             entry.target = normalize_term(entry.target)
             kept.append(entry)
-        removed = len(self.entries) - len(kept)
-        self.entries = kept
+        before = len(self.entries)
+        folded: list[GlossaryEntry] = []
+        for entry in kept:
+            self.entries = folded
+            owner, kind = self.variant_owner(entry)
+            same = owner is not None and _within_one_edit(_squash(owner.target), _squash(entry.target))
+            if not same:
+                folded.append(entry)
+                continue
+            for name in [entry.source, *entry.aliases]:
+                if all(term_key(parse_alias(a)[0]) != term_key(parse_alias(name)[0]) for a in owner.aliases) \
+                        and term_key(parse_alias(name)[0]) != owner.key:
+                    owner.aliases.append(name)
+            if owner.needs_gender and entry.gender in ("male", "female"):
+                owner.gender = entry.gender
+        self.entries = folded
+        removed = before - len(folded)
         if removed:
             self.save()
         return removed
@@ -755,8 +776,16 @@ class GlossaryManager:
         corrected it — except to give a gender-less character the male or
         female the model found. "neutral" fills nothing: it means the model
         could not tell either, so the next run may ask again.
+
+        Another spelling of a stored term is not a new entry (`variant_owner`):
+        a name with a particle on it is dropped, and an OCR misreading that the
+        model translated the same way (or one letter off) becomes an alias of
+        the stored entry, so it is matched from then on and sent with the
+        stored translation. Two entries for one name, each with its own Thai,
+        is how a name came out differently from page to page.
         """
         added = filled = 0
+        changed = False
         for entry in entries:
             if not entry.key:
                 continue
@@ -769,14 +798,60 @@ class GlossaryManager:
                     existing.gender = entry.gender
                     filled += 1
                 continue
+            owner, kind = self.variant_owner(entry)
+            if owner is not None:
+                if kind == VARIANT_SPELLING and all(term_key(parse_alias(a)[0]) != entry.key
+                                                    for a in owner.aliases):
+                    owner.aliases.append(normalize_term(entry.source))
+                    changed = True
+                    logger.info("Glossary: %r kept as another spelling of %r", entry.source, owner.source)
+                continue
             if entry.type != "character":
                 entry.gender = ""
             entry.target = fix_address_gender(entry.source, entry.target)
             self.entries.append(entry)
             added += 1
-        if save and (added or filled):
+        if save and (added or filled or changed):
             self.save()
         return added, filled
+
+    def variant_owner(self, entry: GlossaryEntry) -> tuple["GlossaryEntry | None", str]:
+        """The stored entry `entry` is another form of, and how: (owner, kind).
+
+        VARIANT_PARTICLE: the stored name with a Korean particle on it
+        ("한도윤이"), or a name it already goes by (an alias, a Korean given
+        name). VARIANT_SPELLING: one letter off the stored name (OCR misread
+        it) and translated the same or one letter off — two people one letter
+        apart (김철수/박철수) have different translations, and a different
+        family name is never a misreading. (None, "") otherwise.
+        """
+        key = compact_key(entry.source)
+        if not key:
+            return None, ""
+        target = _squash(entry.target)
+        for alias, owner, _own in self.alias_entries():
+            if compact_key(alias.source) == key:
+                return owner, VARIANT_PARTICLE
+        for owner in self.entries:
+            if owner is entry or not owner.key:
+                continue
+            stored = compact_key(owner.source)
+            if not stored or stored == key:
+                continue
+            spaceless = _is_spaceless_term(stored)
+            rest = key[len(stored):] if key.startswith(stored) else ""
+            if spaceless and rest and len(rest) <= 2 and all(ch in _KOREAN_PARTICLES for ch in rest):
+                return owner, VARIANT_PARTICLE
+            if len(stored) < (FUZZY_MIN_SPACELESS if spaceless else FUZZY_MIN_LATIN):
+                continue
+            if not _within_one_edit(stored, key):
+                continue
+            if spaceless and len(stored) == 3 and len(key) == 3 and stored[0] != key[0]:
+                continue  # another family name: another person
+            stored_target = _squash(owner.target)
+            if target and stored_target and _within_one_edit(stored_target, target):
+                return owner, VARIANT_SPELLING
+        return None, ""
 
     # OCR log (per profile) — raw source text collected during OCR so a
     # glossary can later be extracted from it by an LLM.

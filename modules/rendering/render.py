@@ -1,3 +1,5 @@
+import logging
+
 import numpy as np
 from typing import Tuple, List
 
@@ -13,6 +15,8 @@ from modules.detection.utils.geometry import shrink_bbox
 from modules.utils.language_utils import get_language_code, is_no_space_lang
 
 from dataclasses import dataclass, field
+
+logger = logging.getLogger(__name__)
 
 @dataclass
 class TextRenderingSettings:
@@ -162,18 +166,66 @@ def _thai_safe_clusters(text: str) -> List[str]:
     return clusters
 
 
+#: How Thai is cut into words for wrapping: pythainlp's dictionary (the
+#: default) or ICU's word breaker — the one JavaScript's Intl.Segmenter and
+#: browsers use. They disagree on about half of all lines (measured on 84 from
+#: this repository: ICU splits เหรอ, ประเทศ, ปกติ that pythainlp keeps whole,
+#: and keeps some phrases whole that pythainlp splits), and the owner found
+#: ICU's wrapping better on their pages, so it is a choice in Settings.
+PYTHAINLP = "pythainlp"
+ICU = "icu"
+THAI_SEGMENTERS = (PYTHAINLP, ICU)
+_thai_segmenter = PYTHAINLP
+
+
+def icu_available() -> bool:
+    """Whether ICU word breaking can be used here (icu4py importable)."""
+    import importlib.util
+
+    return importlib.util.find_spec("icu4py") is not None
+
+
+def set_thai_segmenter(name: str) -> None:
+    """Choose how Thai is cut into words; an unknown name means the default."""
+    global _thai_segmenter
+    _thai_segmenter = name if name in THAI_SEGMENTERS else PYTHAINLP
+
+
+def thai_segmenter() -> str:
+    return _thai_segmenter
+
+
+def icu_words(text: str) -> List[str]:
+    """``text`` cut at ICU's Thai word boundaries, spaces kept as tokens."""
+    from icu4py.breakers import WordBreaker
+    from icu4py.locale import Locale
+
+    return [text[a:b] for a, b in WordBreaker(text, Locale("th")).segments() if b > a]
+
+
+def _thai_words(paragraph: str) -> List[str]:
+    if _thai_segmenter == ICU:
+        try:
+            return icu_words(paragraph)
+        except Exception:
+            # Missing or broken: pythainlp below, as if never chosen.
+            logger.warning("ICU word breaking unavailable; using pythainlp", exc_info=True)
+    from pythainlp import word_tokenize  # optional dependency
+    return [token for token in word_tokenize(paragraph, keep_whitespace=True) if token]
+
+
 def _segment_no_space_paragraph(paragraph: str) -> List[str]:
     """Split a paragraph into wrap tokens for languages without word spaces.
 
     Thai keeps its spaces (they separate phrases/sentences) and prefers
-    dictionary word boundaries via pythainlp when installed, falling back
-    to break-safe character clusters. Chinese/Japanese keep the previous
-    behavior: one character per token with spaces dropped.
+    dictionary word boundaries — pythainlp's, or ICU's when chosen
+    (``set_thai_segmenter``) — falling back to break-safe character clusters.
+    Chinese/Japanese keep the previous behavior: one character per token with
+    spaces dropped.
     """
     if _contains_thai(paragraph):
         try:
-            from pythainlp import word_tokenize  # optional dependency
-            tokens = [token for token in word_tokenize(paragraph, keep_whitespace=True) if token]
+            tokens = _thai_words(paragraph)
         except Exception:
             tokens = _thai_safe_clusters(paragraph)
         return _attach_punctuation(tokens)

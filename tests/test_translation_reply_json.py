@@ -85,9 +85,6 @@ class _Model(BaseLLMTranslation):
     def get_system_prompt(self, source_lang, target_lang):
         return ""
 
-    def identify_speakers(self, blk_list, image):
-        return None
-
     def _perform_translation(self, user_prompt, system_prompt, image):
         self.calls += 1
         return self.replies.pop(0)
@@ -121,3 +118,40 @@ class TestAskingAgain:
         text = api_error_text(caught.value)
         assert "google/gemini-3.1-flash-lite" in text and "Translate again" in text
         assert "Traceback" not in text
+
+
+class TestSkippedBlocks:
+    """A reply that reads fine but leaves a block out: that block is asked
+    for again, alone (from the Pure Chrome extension's translator)."""
+
+    def test_a_skipped_block_is_asked_for_again_alone(self):
+        model = _Model(['{"block_0": "ไป"}', '{"block_0": "โอเค"}'])
+        blocks = _blocks()
+        model.translate(blocks, None, "")
+        assert [b.translation for b in blocks] == ["ไป", "โอเค"]
+        assert model.calls == 2
+
+    def test_an_empty_value_counts_as_skipped(self):
+        model = _Model(['{"block_0": "ไป", "block_1": " "}', '{"block_0": "โอเค"}'])
+        blocks = _blocks()
+        model.translate(blocks, None, "")
+        assert blocks[1].translation == "โอเค"
+
+    def test_a_complete_reply_is_one_request(self):
+        model = _Model(['{"block_0": "ไป", "block_1": "โอเค"}'])
+        model.translate(_blocks(), None, "")
+        assert model.calls == 1
+
+    def test_a_failed_second_ask_keeps_the_rest_and_the_old_value(self):
+        model = _Model(['{"block_0": "ไป"}'])   # no second reply: the retry raises
+        blocks = _blocks()
+        blocks[1].translation = "เดิม"
+        model.translate(blocks, None, "")
+        assert [b.translation for b in blocks] == ["ไป", "เดิม"]
+
+    def test_a_block_without_text_is_never_asked_for(self):
+        model = _Model(['{"block_0": "ไป"}'])
+        blocks = _blocks()
+        blocks[1].text = ""
+        model.translate(blocks, None, "")
+        assert model.calls == 1

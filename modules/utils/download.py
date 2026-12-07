@@ -452,6 +452,8 @@ def _register_defaults():
         save_dir=os.path.join(models_base_dir, 'ocr', 'hayai-ocr-v2.7-onnx')
     ))
 
+    MIGAN_URL = 'https://huggingface.co/andraniksargsyan/migan/resolve/406830d0fa60666da0071c342ad2fbc8f30c5c64/'
+
     # Inpainting: LaMa ONNX (single file)
     ModelDownloader.register(ModelSpec(
         id=ModelID.LAMA_ONNX,
@@ -461,12 +463,15 @@ def _register_defaults():
         save_dir=os.path.join(models_base_dir, 'inpainting')
     ))
 
-    # Inpainting: MIGAN pipeline ONNX (single file)
+    # Inpainting: MI-GAN (Picsart, MIT). Both ONNX files come from the
+    # author's own repository, pinned to a commit. The GitHub release the
+    # pipeline file used to come from answers 404, and migan.onnx had no
+    # source at all, which is why MI-GAN could not be offered.
     ModelDownloader.register(ModelSpec(
         id=ModelID.MIGAN_PIPELINE_ONNX,
-        url='https://github.com/Sanster/models/releases/download/migan/',
+        url=MIGAN_URL,
         files=['migan_pipeline_v2.onnx'],
-        sha256=[None],  # GitHub release no sha256 provided; could be added later
+        sha256=['6f1f3530a1a2324b19752018ce756088b07973cda8d7d890034ace5c8a48c40b'],
         save_dir=os.path.join(models_base_dir, 'inpainting')
     ))
 
@@ -517,9 +522,9 @@ def _register_defaults():
 
     ModelDownloader.register(ModelSpec(
         id=ModelID.MIGAN_ONNX,
-        url='',
+        url=MIGAN_URL,
         files=['migan.onnx'],
-        sha256=[''],  # md5
+        sha256=['593eba0b7e04730f1b61c0a3cbca68d97d8d6a7ff5c6a44a7b9d7fcd880fc5ae'],
         save_dir=os.path.join(models_base_dir, 'inpainting')
     ))
 

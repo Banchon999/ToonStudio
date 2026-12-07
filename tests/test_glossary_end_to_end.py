@@ -82,7 +82,9 @@ def test_translate_sends_the_wrapped_term_and_warns_when_the_reply_ignores_it(wi
     win.manual_workflow_ctrl.translate_image()
 
     assert _wait_for(lambda: shown, qapp), "no glossary warning reached the user"
-    (prompt,) = FakeLLM.prompts
+    # The translation, then one request asking again for the dropped name.
+    prompt, correction = FakeLLM.prompts
+    assert "«김철 수» → «คิมชอลซู»" in correction
     # The wrapped name was matched; the shorter term inside it was not sent.
     assert "- 김철수 => คิมชอลซู" in prompt
     assert "- 철수 =>" not in prompt
@@ -90,7 +92,7 @@ def test_translate_sends_the_wrapped_term_and_warns_when_the_reply_ignores_it(wi
     assert prompt.index("natural") < prompt.index("Glossary") < prompt.index("Translate this:")
     (issues,) = shown
     assert [(i.seen_as, i.expected) for i in issues] == [("김철 수", "คิมชอลซู")]
-    # Warn only: the model's translation is kept as it came back.
+    # Still wrong after asking again: warned, and the translation kept as it came back.
     assert win.blk_list[0].translation == "ชอลซูมาแล้ว"
     assert _wait_for(lambda: not win.loading.isVisible(), qapp)
 

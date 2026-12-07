@@ -1,6 +1,7 @@
 from PySide6 import QtCore, QtWidgets
 from ..dayu_widgets.label import MLabel
 from ..dayu_widgets.check_box import MCheckBox
+from ..dayu_widgets.combo_box import MComboBox
 from ..dayu_widgets.spin_box import MSpinBox
 from .utils import create_title_and_combo, set_combo_box_width
 from modules.utils.device import is_gpu_available
@@ -283,6 +284,28 @@ class ToolsPage(QtWidgets.QWidget):
         self.inpaint_strategy_combo.currentIndexChanged.connect(self._update_hd_strategy_widgets)
 
 
+        # How Thai is cut into words when text is fitted to a bubble.
+        from modules.rendering.render import ICU, PYTHAINLP, icu_available
+        self.thai_wrap_label = MLabel(self.tr("Thai word breaking:"))
+        self.thai_wrap_combo = MComboBox().small()
+        self.thai_wrap_combo.addItem(self.tr("Dictionary (pythainlp)"), PYTHAINLP)
+        self.thai_wrap_combo.addItem(self.tr("ICU (as Intl.Segmenter)"), ICU)
+        self.thai_wrap_combo.setToolTip(self.tr(
+            "Where Thai lines may break when text is fitted to a bubble.\n"
+            "Dictionary: pythainlp, the default.\n"
+            "ICU: the word breaker browsers use (JavaScript's Intl.Segmenter).\n"
+            "Applies to text rendered from now on."
+        ))
+        if not icu_available():
+            item = self.thai_wrap_combo.model().item(1)
+            if item is not None:
+                item.setEnabled(False)
+                item.setToolTip(self.tr("Needs the icu4py package: pip install icu4py"))
+        self.thai_wrap_layout = QtWidgets.QHBoxLayout()
+        self.thai_wrap_layout.addWidget(self.thai_wrap_label)
+        self.thai_wrap_layout.addWidget(self.thai_wrap_combo)
+        self.thai_wrap_layout.addStretch()
+
         self.use_gpu_checkbox = MCheckBox(self.tr("Use GPU"))
         if not is_gpu_available():
             self.use_gpu_checkbox.setVisible(False)
@@ -294,6 +317,7 @@ class ToolsPage(QtWidgets.QWidget):
         layout.addLayout(detector_conf_layout)
         layout.addWidget(self.stitch_detection_checkbox)
         layout.addWidget(self.skia_text_checkbox)
+        layout.addLayout(self.thai_wrap_layout)
         layout.addWidget(self.free_models_checkbox)
         layout.addSpacing(10)
         layout.addWidget(ocr_widget)
