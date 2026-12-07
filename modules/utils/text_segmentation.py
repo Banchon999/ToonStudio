@@ -65,6 +65,9 @@ def segment_page(image: np.ndarray, settings, blocks=None) -> np.ndarray | None:
     """
     if image is None or not model_segmentation_enabled(settings):
         return None
+    if blocks is not None and not page_needs_model(image, blocks):
+        logger.info("Text segmentation skipped: every block is a plain white bubble")
+        return None
 
     try:
         from modules.utils.device import resolve_device
@@ -84,6 +87,72 @@ def segment_page(image: np.ndarray, settings, blocks=None) -> np.ndarray | None:
     except Exception:
         logger.exception("Text segmentation model unavailable; falling back to thresholding")
         return None
+
+
+#: How far inside a bubble its lettering is looked for, as Clean White Balloons
+#: does (`InpaintingHandler.WHITE_BALLOON_INSET`).
+BUBBLE_INSET = 3
+#: Lettering this close to the bubble's inside edge is not trusted to be
+#: lettering (a caption box's corner ornament, an outline), so the page keeps
+#: the model.
+EDGE_CLEARANCE = 2
+
+
+def plain_white_bubble(image: np.ndarray, block) -> bool:
+    """Whether thresholding alone cleans `block` as well as the model does:
+    a speech bubble whose background around the lettering is light and flat
+    (`core.balloons.plan_balloon`), with no dark piece against its edge.
+
+    Measured on the Korean test pages, such bubbles came out of Clean the same
+    with and without the model; the model only made a difference on text over
+    artwork, glowing or dark bubbles and boxes over a scene.
+    """
+    if getattr(block, "text_class", None) != "text_bubble" or getattr(block, "bubble_xyxy", None) is None:
+        return False
+    from core import balloons
+    from modules.utils.image_utils import build_block_mask_data, build_bubble_clip_mask
+
+    try:
+        mask, bounds = build_block_mask_data(
+            image, block, require_text_or_translation=False, clip_to_bubble=True,
+            page_text_mask=None,
+        )
+        if mask is None or bounds is None:
+            return False
+        bubble = build_bubble_clip_mask(
+            mask.shape[:2], bounds, block.bubble_xyxy,
+            inset=BUBBLE_INSET, image=image, seed_bbox=block.xyxy,
+        )
+        if bubble is None:
+            return False
+        x1, y1, x2, y2 = bounds
+        crop = image[y1:y2, x1:x2]
+        if not balloons.plan_balloon(crop, mask, bubble).ok:
+            return False
+        text = np.asarray(mask) > 0
+        rim = np.asarray(balloons.grow(~(np.asarray(bubble) > 0), EDGE_CLEARANCE)) > 0
+        return not bool((text & rim).any())
+    except Exception:
+        logger.debug("Could not judge a bubble for skipping segmentation", exc_info=True)
+        return False
+
+
+def page_needs_model(image: np.ndarray, blocks) -> bool:
+    """False only when every block is a plain white bubble (see above).
+
+    A page of ordinary speech bubbles is cleaned without running the model
+    (~1.5 s a page on a 4-core CPU with OpenVINO, ~40 s with ONNX Runtime on
+    the Mac build); one block over artwork, a glowing caption or free text
+    keeps it, for the whole page.
+    """
+    blocks = list(blocks or [])
+    if not blocks:
+        return False
+    # Free text decides at once, before any bubble is measured.
+    if any(getattr(b, "text_class", None) != "text_bubble" or getattr(b, "bubble_xyxy", None) is None
+           for b in blocks):
+        return True
+    return not all(plain_white_bubble(image, block) for block in blocks)
 
 
 def peek_page_mask(image: np.ndarray, settings) -> np.ndarray | None:

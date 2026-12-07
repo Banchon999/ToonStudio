@@ -29,7 +29,20 @@ fix below is not enough.
 | 4 | Spot healing brush / Smart Fill "heal" (`core/spot_heal.py`) | 3.9 s for one 400×40 stroke (136 tiles, 3 808 FFTs, 72% in pocketfft) | the search area's FFT is recomputed for every tile although every tile of a part searches the same area | FFT the search area once per part and reuse it per tile | 3–5× (estimate) |
 | 5 | Text segmentation on tall pages (`text_seg_onnx.tile_rows`) | ~0.8 s per window; 3600 px page = 5 calls = 4.5 s | one inference call per window | batch the windows into one call, or fewer/larger windows where quality allows (see CLAUDE.md on judging by the cleaned page) | some; to be measured |
 | 6 | First Thai wrap (pythainlp dictionary trie) | 0.6–1.2 s once, then ~0.1 ms | dictionary loaded on first use | warm it on a background thread at start | invisible to the user |
-| 7 | Automatic mode runs pages strictly in sequence | network-bound | the CPU idles while a page waits for translation | detect/OCR page N+1 while page N is translated (pipelining) | largest change; do last |
+| 7 | Automatic mode runs pages strictly in sequence | network-bound | the CPU idles while a page waits for translation | **Done (3.5.4)**: page N+1 is detected, read and segmented on a prefetch thread while page N is translated, cleaned and drawn (`BatchProcessor._process_pages`); a multi-page/Smart Workflow Translate sends 3 pages at once; LLM OCR sends a page's batches together | 4 real pages: 8.0 → 5.8 s/page (Hayai), 7.5 → 5.4 s/page (OpenRouter OCR) |
+
+## After 3.5.4 (prefetch), what the GUI thread still waits on per page
+
+Measured on four real pages (three Korean test pages plus a 1120 px slice of
+page 2), Hayai OCR, gemini-3.1-flash-lite through OpenRouter, 4-core CPU:
+translation ~2.0 s, Thai wrap and font search (`pyside_word_wrap`) ~1.3–1.5 s,
+inpainting ~0.85 s, mask ~0.35 s. Detection, OCR and text segmentation
+(~3.4 s together) now run on the prefetch thread and are hidden. Next
+candidates, not done: clean the page while its translation is in flight
+(batch cleans only blocks that come back with a renderable translation, so it
+would clean every block with text speculatively and redo the page only when a
+block is dropped; ~1.2 s a page),
+and make the font-size search in `pyside_word_wrap` cheaper.
 
 ## Already fast enough (same run)
 

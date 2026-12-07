@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from concurrent.futures import ThreadPoolExecutor
 from typing import TYPE_CHECKING, Any, Sequence
 
 from PySide6 import QtCore
@@ -20,6 +21,9 @@ from modules.utils.textblock import sort_blk_list
 from modules.utils.text_segmentation import segment_page
 from modules.utils.translator_utils import is_there_text, format_translations, set_upper_case
 from pipeline.webtoon_utils import get_visible_text_items, get_first_visible_block
+
+#: Pages a multi-page Translate (Smart Workflow included) sends at once.
+TRANSLATE_CONCURRENCY = 3
 
 if TYPE_CHECKING:
     from app.ui.canvas.text_item import TextBlockItem
@@ -440,19 +444,24 @@ class ManualWorkflowController:
 
             def translate_selected_pages() -> dict[str, list[TextBlock]]:
                 cache_manager = self.main.pipeline.cache_manager
-                results: dict[str, list[TextBlock]] = {}
+                jobs = []
                 for file_path in selected_paths:
-                    if self._cancelled():
-                        break
                     state = self.main.image_states.get_page_state(file_path, {})
                     blk_list = state.get("blk_list", [])
-                    if not blk_list:
-                        continue
+                    if blk_list:
+                        jobs.append((
+                            file_path, blk_list,
+                            state.get("source_lang", source_lang_fallback),
+                            state.get("target_lang", target_lang_fallback),
+                        ))
+
+                def translate_page(job):
+                    file_path, blk_list, source_lang, target_lang = job
+                    if self._cancelled():
+                        return None
                     image = self._load_page_image(file_path)
                     if image is None:
-                        continue
-                    source_lang = state.get("source_lang", source_lang_fallback)
-                    target_lang = state.get("target_lang", target_lang_fallback)
+                        return None
                     translator = Translator(self.main, source_lang, target_lang)
                     # Per page, not hoisted above the loop: match-only glossary
                     # terms depend on each page's own OCR text, so one page's
@@ -473,8 +482,45 @@ class ManualWorkflowController:
                         translator.translate(blk_list, image, extra_context)
                         cache_manager._cache_translation_results(cache_key, blk_list)
                     set_upper_case(blk_list, upper_case)
-                    glossary_issues.extend(translator.check_glossary(blk_list))
-                    results[file_path] = blk_list
+                    return blk_list, translator.check_glossary(blk_list)
+
+                # Each page is its own request and waits on the network, so
+                # several are in flight at once. Pages share one engine object,
+                # set up for one language pair: a selection mixing pairs goes
+                # one page at a time. The first page goes alone, so the engine
+                # is built once rather than by several threads at the same time.
+                pairs = {(src, trg) for _p, _b, src, trg in jobs}
+                workers = TRANSLATE_CONCURRENCY if len(pairs) == 1 else 1
+                done: dict[str, tuple] = {}
+                if jobs:
+                    first = translate_page(jobs[0])
+                    if first is not None:
+                        done[jobs[0][0]] = first
+                rest = jobs[1:]
+                if rest and workers > 1:
+                    with ThreadPoolExecutor(max_workers=workers) as pool:
+                        futures = [(job[0], pool.submit(translate_page, job)) for job in rest]
+                        try:
+                            for file_path, future in futures:
+                                result = future.result()
+                                if result is not None:
+                                    done[file_path] = result
+                        except BaseException:
+                            for _p, future in futures:
+                                future.cancel()
+                            raise
+                else:
+                    for job in rest:
+                        result = translate_page(job)
+                        if result is not None:
+                            done[job[0]] = result
+
+                results: dict[str, list[TextBlock]] = {}
+                for file_path, _b, _s, _t in jobs:   # in page order
+                    if file_path in done:
+                        blk_list, issues = done[file_path]
+                        results[file_path] = blk_list
+                        glossary_issues.extend(issues)
                 return results
 
             def on_translation_ready(results: dict[str, list[TextBlock]]) -> None:

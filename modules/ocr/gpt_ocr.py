@@ -1,4 +1,5 @@
 import json
+from concurrent.futures import ThreadPoolExecutor
 import logging
 
 import numpy as np
@@ -15,6 +16,8 @@ logger = logging.getLogger(__name__)
 #: for a 15-block page (docs/performance-notes.md); the Pure Chrome extension
 #: sends six crops at a time, numbered, and asks for a JSON answer.
 OCR_BATCH = 6
+#: Batch requests in flight at once (a page of 32 blocks is 6 batches).
+OCR_CONCURRENCY = 3
 
 PROMPT_ONE = "Write out the text in this image. Do NOT Translate. Do not write anything else"
 
@@ -82,13 +85,25 @@ class GPTOCR(OCREngine):
                 crops.append((blk, self.encode_image(img[y1:y2, x1:x2])))
 
         batch = max(1, int(getattr(self, "batch_size", OCR_BATCH) or 1))
-        for start in range(0, len(crops), batch):
-            group = crops[start:start + batch]
+        groups = [crops[start:start + batch] for start in range(0, len(crops), batch)]
+
+        def read(group):
             texts = self._get_gpt_ocr_batch([b64 for _, b64 in group]) if len(group) > 1 else None
             for i, (blk, b64) in enumerate(group):
                 text = texts.get(i) if texts is not None else None
                 # A crop the batch answer left out is read on its own.
                 blk.text = text if text is not None else self._get_gpt_ocr(b64)
+
+        workers = max(1, min(int(getattr(self, "concurrency", OCR_CONCURRENCY) or 1), len(groups)))
+        if workers == 1:
+            for group in groups:
+                read(group)
+        else:
+            # The requests wait on the network, not the CPU: several in flight
+            # at once. Each group writes only its own blocks.
+            with ThreadPoolExecutor(max_workers=workers) as pool:
+                for future in [pool.submit(read, group) for group in groups]:
+                    future.result()
         return blk_list
 
     def _post(self, content: list, max_tokens: int) -> str | None:
