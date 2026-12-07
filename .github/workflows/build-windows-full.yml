@@ -240,10 +240,12 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
-      # For a release that went out without the Full build (it is optional:
-      # 3.5.1's failed on a new transformers dependency), run this workflow by
-      # hand with the release's tag, as build-macos-dmg.yml does for the DMG.
-      # Only the files are added; the notes are left as they are.
+      # For a release that went out without the Full build, run this workflow
+      # by hand with the release's tag, as build-macos-dmg.yml does for the DMG.
+      # Only releases published before the repository switched to immutable
+      # releases (3.5.0 and earlier) take files afterwards; from 3.5.1 on,
+      # GitHub refuses with HTTP 422 and a missing Full build waits for the
+      # next release.
       - name: Attach to an existing release
         if: github.event_name == 'workflow_dispatch' && inputs.attach_to != ''
         shell: bash

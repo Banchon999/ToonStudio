@@ -1,3 +1,4 @@
+import dataclasses
 import os
 import imkit as imk
 from PIL import Image
@@ -19,6 +20,31 @@ from .schema import Config
 
 logger = logging.getLogger(__name__)
 
+#: Room kept round each group of mask pieces when cropping (the old per-box
+#: value, now set on a copy of the config).
+CROP_MARGIN = 128
+#: Mask pieces closer than this (px) are cropped together: the letters of a
+#: bubble, not the bubbles of a page.
+GROUP_GAP = 24
+
+
+def grouped_boxes(mask: np.ndarray) -> list:
+    """Boxes round groups of mask pieces less than GROUP_GAP apart."""
+    binary = (np.asarray(mask) > 127).astype(np.uint8) * 255
+    if binary.ndim == 3:
+        binary = binary[:, :, 0]
+    kernel = imk.get_structuring_element(imk.MORPH_RECT, (2 * GROUP_GAP + 1, 2 * GROUP_GAP + 1))
+    grown = imk.dilate(binary, kernel)
+    height, width = binary.shape
+    boxes = []
+    for box in boxes_from_mask(grown):
+        # Shrink back to the real pieces inside the grown box.
+        x1, y1, x2, y2 = box
+        ys, xs = np.nonzero(binary[y1:y2, x1:x2])
+        if len(xs):
+            boxes.append(np.array([x1 + xs.min(), y1 + ys.min(), x1 + xs.max() + 1, y1 + ys.max() + 1]))
+    return boxes
+
 
 class MIGAN(TorchAutocastMixin, InpaintModel):
     name = "migan"
@@ -26,7 +52,11 @@ class MIGAN(TorchAutocastMixin, InpaintModel):
     pad_mod = 512
     pad_to_square = True
     is_erase_model = True
-    use_pipeline_for_onnx = False
+    # The author's ONNX exports (andraniksargsyan/migan) take a uint8 image
+    # and a uint8 mask, 0 = fill, 255 = keep (checked on the real model: the
+    # opposite convention changes nothing inside the hole). The pipeline
+    # export crops around the hole and fits MI-GAN's 512 px itself.
+    use_pipeline_for_onnx = True
 
     def init_model(self, device, **kwargs):
         self.backend = kwargs.get("backend")
@@ -45,7 +75,7 @@ class MIGAN(TorchAutocastMixin, InpaintModel):
 
     @staticmethod
     def is_downloaded() -> bool:
-        return ModelDownloader.is_downloaded(ModelID.MIGAN_JIT)
+        return ModelDownloader.is_downloaded(ModelID.MIGAN_PIPELINE_ONNX)
 
     def __call__(self, image, mask, config: Config):
         """
@@ -53,41 +83,44 @@ class MIGAN(TorchAutocastMixin, InpaintModel):
         masks: [H, W]
         return: BGR IMAGE
         """
-        import torch  # noqa
-        with torch.no_grad():
-            if image.shape[0] == 512 and image.shape[1] == 512:
-                return self._pad_forward(image, mask, config)
+        if image.shape[0] == 512 and image.shape[1] == 512:
+            return self._pad_forward(image, mask, config)
 
-            boxes = boxes_from_mask(mask)
-            crop_result = []
-            config.hd_strategy_crop_margin = 128
-            for box in boxes:
-                crop_image, crop_mask, crop_box = self._crop_box(image, mask, box, config)
-                origin_size = crop_image.shape[:2]
-                resize_image = resize_max_size(crop_image, size_limit=512)
-                resize_mask = resize_max_size(crop_mask, size_limit=512)
-                inpaint_result = self._pad_forward(resize_image, resize_mask, config)
+        # One crop per *group* of nearby mask pieces, not per piece. Each
+        # letter is its own connected component, so a crop per component
+        # (IOPaint's way) ran the model 40-odd times a page: 49 s for the
+        # three Korean test pages against 2.7 s for AOT, while one call
+        # costs ~0.4 s. The margin goes on a copy, never on the caller's
+        # shared config.
+        crop_config = dataclasses.replace(config, hd_strategy_crop_margin=CROP_MARGIN)
+        crop_result = []
+        for box in grouped_boxes(mask):
+            crop_image, crop_mask, crop_box = self._crop_box(image, mask, box, crop_config)
+            origin_size = crop_image.shape[:2]
+            resize_image = resize_max_size(crop_image, size_limit=512)
+            resize_mask = resize_max_size(crop_mask, size_limit=512)
+            inpaint_result = self._pad_forward(resize_image, resize_mask, crop_config)
 
-                # only paste masked area result
-                inpaint_result = imk.resize(
-                    inpaint_result,
-                    (origin_size[1], origin_size[0]),
-                    mode=Image.Resampling.BICUBIC,
-                )
+            # only paste masked area result
+            inpaint_result = imk.resize(
+                inpaint_result,
+                (origin_size[1], origin_size[0]),
+                mode=Image.Resampling.BICUBIC,
+            )
 
-                original_pixel_indices = crop_mask < 127
-                inpaint_result[original_pixel_indices] = crop_image[
-                    original_pixel_indices
-                ]
+            original_pixel_indices = crop_mask < 127
+            inpaint_result[original_pixel_indices] = crop_image[
+                original_pixel_indices
+            ]
 
-                crop_result.append((inpaint_result, crop_box))
+            crop_result.append((inpaint_result, crop_box))
 
-            inpaint_result = image.copy()
-            for crop_image, crop_box in crop_result:
-                x1, y1, x2, y2 = crop_box
-                inpaint_result[y1:y2, x1:x2, :] = crop_image
+        inpaint_result = image.copy()
+        for crop_image, crop_box in crop_result:
+            x1, y1, x2, y2 = crop_box
+            inpaint_result[y1:y2, x1:x2, :] = crop_image
 
-            return inpaint_result
+        return inpaint_result
 
     def forward(self, image, mask, config: Config):
         """Input images and output images have same size
@@ -97,7 +130,7 @@ class MIGAN(TorchAutocastMixin, InpaintModel):
         """
 
         backend = getattr(self, 'backend', 'onnx')
-        if backend == 'onnx' and getattr(self, 'use_pipeline', False):
+        if backend == 'onnx' and self.use_pipeline_for_onnx:
             # Pipeline model expects uint8 RGB image and uint8 grayscale mask
             # Convert mask to binary (255 for known, 0 for masked)
             binary_mask = np.where(mask > 120, 0, 255).astype(np.uint8)  # Invert: 0=masked, 255=known

@@ -55,7 +55,7 @@ class SettingsPageUI(QtWidgets.QWidget):
 
         self.credential_widgets = {}
 
-        self.inpainters = ['LaMa', 'AOT', 'Smart Fill']
+        self.inpainters = ['LaMa', 'AOT', 'MI-GAN', 'Smart Fill']
         self.detectors = ['RT-DETR-v2', 'RT-DETR-v2 + Bubble Seg']
         self.ocr_engines = [
             self.tr("Default"),
@@ -170,6 +170,7 @@ class SettingsPageUI(QtWidgets.QWidget):
             # Inpainter mappings
             "LaMa": "LaMa",
             "AOT": "AOT",
+            "MI-GAN": "MI-GAN",
             "Smart Fill": "Smart Fill",
 
             # Detector mappings
