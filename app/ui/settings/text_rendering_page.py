@@ -133,6 +133,13 @@ class TextRenderingPage(QtWidgets.QWidget):
         self.max_font_spinbox.setMaximum(100)
         self.max_font_spinbox.setValue(40)
 
+        self.auto_font_size_checkbox = MCheckBox(self.tr("Size text from the original lettering"))
+        self.auto_font_size_checkbox.setChecked(True)
+        self.auto_font_size_checkbox.setToolTip(self.tr(
+            "Picks each bubble's font size range from the height of the original letters, "
+            "so pages of any width come out alike. The sizes below are used only where "
+            "the original lettering could not be measured."))
+
         min_font_layout.addWidget(min_font_label)
         min_font_layout.addWidget(self.min_font_spinbox)
         min_font_layout.addStretch()
@@ -188,6 +195,7 @@ class TextRenderingPage(QtWidgets.QWidget):
         font_layout.addWidget(self.per_class_fonts_checkbox)
         font_layout.addLayout(bubble_font_layout)
         font_layout.addLayout(free_font_layout)
+        font_layout.addWidget(self.auto_font_size_checkbox)
         font_layout.addLayout(min_font_layout)
         font_layout.addLayout(max_font_layout)
 

@@ -10,7 +10,7 @@ import imkit as imk
 from core.path_materialization import ensure_path_materialized
 from core.text_style import build_text_item_state
 from core.layers import merge_preserving_locked
-from modules.rendering.render import get_best_render_area, is_vertical_block, pyside_word_wrap, font_family_for_block, default_preset_for, render_area, text_position
+from modules.rendering.render import get_best_render_area, is_vertical_block, pyside_word_wrap, font_family_for_block, font_size_range, default_preset_for, render_area, text_position
 from modules.utils.text_presets import apply_to_state as apply_text_preset
 from modules.utils.image_utils import get_smart_text_color
 from modules.utils.language_utils import get_language_code, is_no_space_lang
@@ -114,6 +114,8 @@ class RenderMixin:
 
             vertical = is_vertical_block(block, target_lang_code)
             block_font = font_family_for_block(render_settings, block) or font
+            top, bottom = font_size_range(block, blocks, block_font, min_font_size, max_font_size,
+                                          render_settings.auto_font_size)
             (
                 wrapped_translation,
                 font_size,
@@ -131,8 +133,8 @@ class RenderMixin:
                 underline,
                 alignment,
                 direction,
-                max_font_size,
-                min_font_size,
+                top,
+                bottom,
                 vertical,
                 is_no_space_lang(target_lang_code),
                 return_metrics=True,
