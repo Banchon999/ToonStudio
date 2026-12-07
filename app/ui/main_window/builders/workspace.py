@@ -450,6 +450,13 @@ class WorkspaceMixin:
         self.pan_button.clicked.connect(self.toggle_pan_tool)
         self.tool_buttons["pan"] = self.pan_button
 
+        # One click to give the line to the other gender: ครับ↔ค่ะ, ผม↔ฉัน
+        # (modules/utils/thai_particles.swap_gender).
+        self.swap_particles_button = MPushButton("ครับ ⇄ ค่ะ").small()
+        self.swap_particles_button.setToolTip(self.tr(
+            "Say this line as the other gender: swaps ครับ/ค่ะ, นะครับ/นะคะ and ผม/ฉัน/ดิฉัน "
+            "in the translation (Thai)"
+        ))
         self.set_all_button = MPushButton(self.tr("Set for all"))
         self.set_all_button.setToolTip(
             self.tr("Sets the Source and Target Language on the current page for all pages")
@@ -749,6 +756,7 @@ class WorkspaceMixin:
         self.t_text_edit.setFixedHeight(84)
         text_tab_layout.addLayout(input_layout)
         set_all_row = QtWidgets.QHBoxLayout()
+        set_all_row.addWidget(self.swap_particles_button)
         set_all_row.addStretch(1)
         set_all_row.addWidget(self.set_all_button)
         text_tab_layout.addLayout(set_all_row)

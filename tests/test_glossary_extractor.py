@@ -187,3 +187,41 @@ def test_json_array_survives_chatter_around_it():
 def test_a_reply_with_no_array_is_an_error():
     with pytest.raises(ValueError):
         gx._parse_json_array("I could not find any terms.")
+
+
+class TestEarlierTranslations:
+    """A term extracted after its pages were translated is given the Thai
+    those pages already used, so the name does not change from then on."""
+
+    def _blk(self, text, translation):
+        return types.SimpleNamespace(text=text, translation=translation)
+
+    def test_lines_already_translated_are_quoted_with_their_translation(self, monkeypatch):
+        engine = StubEngine([[]])
+
+        class FakeTranslator:
+            def __init__(self, *a, **k):
+                self.engine, self.source_lang_en, self.target_lang_en = engine, "Korean", "Thai"
+
+        import modules.translation.processor as processor
+        monkeypatch.setattr(processor, "Translator", FakeTranslator)
+        main_page = types.SimpleNamespace(
+            s_combo=types.SimpleNamespace(currentText=lambda: "Korean"),
+            t_combo=types.SimpleNamespace(currentText=lambda: "Thai"),
+            blk_list=[self._blk("홍길동이\n왔다", "ฮงกิลดงมาแล้ว")],
+            image_states={"p2": {"blk_list": [self._blk("다른 페이지", "อีกหน้า")]}},
+        )
+        gx.extract_glossary_terms(main_page, "홍길동이 왔다\n아무 말\n", set())
+        (prompt,) = engine.prompts
+        assert "홍길동이 왔다 ⇒ ฮงกิลดงมาแล้ว" in prompt
+        assert "อีกหน้า" not in prompt          # a line not in this text is not quoted
+        assert prompt.index("ALREADY TRANSLATED") < prompt.index("OCR TEXT:")
+
+    def test_nothing_translated_yet_adds_nothing(self, extract):
+        _, prompts = extract([[]], LINE)
+        assert "ALREADY TRANSLATED" not in prompts[0]
+
+    def test_the_quote_is_capped(self):
+        pairs = [(f"줄 {i}", f"บรรทัด {i}") for i in range(200)]
+        chunk = "\n".join(s for s, _ in pairs)
+        assert gx.prior_translations_block(pairs, chunk).count("⇒") == gx.PRIOR_PAIRS_LIMIT

@@ -79,8 +79,7 @@ def rule_priority(target_lang: str, setting: str = "auto") -> str:
 
     They do disagree: the Manhwa and Webtoon presets ask for "modern",
     "contemporary, casual" Thai while a martial-arts series' setting asks for
-    ข้า…ขอรับ; "sound natural" pulls against a glossary term; the model's own
-    reading of a bubble against the speaker map. Unranked, a model settles
+    ข้า…ขอรับ; "sound natural" pulls against a glossary term. Unranked, a model settles
     each one differently from page to page. NovelTrans found a stated order
     the cheapest fix for that.
     """
@@ -90,7 +89,6 @@ def rule_priority(target_lang: str, setting: str = "auto") -> str:
         "The glossary: a term's translation exactly as given, and a character's gender.",
     ]
     if thai:
-        ranks.append("The speaker map, when one is given: who speaks each block, and that speaker's gender.")
         if setting in ("modern", "historical"):
             ranks.append("The series setting (the SETTING rule): its register — pronouns, particles and "
                          "vocabulary.")

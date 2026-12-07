@@ -92,6 +92,51 @@ def split_into_chunks(text: str, limit: int = CHUNK_LIMIT) -> list[str]:
     return chunks
 
 
+#: How many already-translated lines one chunk's prompt may quote.
+PRIOR_PAIRS_LIMIT = 60
+
+
+def translated_pairs(main_page) -> list[tuple[str, str]]:
+    """(source, translation) of every block translated so far in the project.
+
+    The page on screen first, then the others; each source once.
+    """
+    lists = [getattr(main_page, "blk_list", None) or []]
+    for state in (getattr(main_page, "image_states", None) or {}).values():
+        if isinstance(state, dict):
+            lists.append(state.get("blk_list") or [])
+    pairs, seen = [], set()
+    for blocks in lists:
+        for blk in list(blocks):
+            source = " ".join((getattr(blk, "text", "") or "").split())
+            translation = " ".join((getattr(blk, "translation", "") or "").split())
+            if source and translation and source not in seen:
+                seen.add(source)
+                pairs.append((source, translation))
+    return pairs
+
+
+def prior_translations_block(pairs: list[tuple[str, str]], chunk: str,
+                             limit: int = PRIOR_PAIRS_LIMIT) -> str:
+    """The lines of `chunk` already translated, for the extraction prompt.
+
+    A term extracted after its pages were translated got whatever Thai the
+    extraction model chose, which was often not the Thai the translator had
+    already used — so the name changed from the next page on. Shown how the
+    line was translated, the model gives the term that same translation.
+    """
+    flat = " ".join(chunk.split())
+    hits = [(s, t) for s, t in pairs if s in flat][:limit]
+    if not hits:
+        return ""
+    lines = "\n".join(f"{s} ⇒ {t}" for s, t in hits)
+    return (
+        "ALREADY TRANSLATED (readers have seen these lines). When a term appears in them, give it "
+        "the SAME translation that was used there, so a name does not change from one page to the "
+        "next:\n" + lines + "\n\n"
+    )
+
+
 def extract_glossary_terms(
     main_page,
     log_text: str,
@@ -150,6 +195,12 @@ def extract_glossary_terms(
     seen.discard("")
     known_display = [source for source in existing_sources if source]
 
+    try:
+        prior = translated_pairs(main_page)
+    except Exception:  # noqa: BLE001 - a hint, never a reason to fail
+        logger.exception("Could not collect earlier translations for glossary extraction")
+        prior = []
+
     entries: list[GlossaryEntry] = []
     for index, chunk in enumerate(chunks, start=1):
         if progress is not None:
@@ -158,6 +209,7 @@ def extract_glossary_terms(
         skip_list = ", ".join(sorted(known_display)[:SKIP_LIST_LIMIT])
         user_prompt = (
             (f"Terms already in the glossary (do NOT repeat them): {skip_list}\n\n" if skip_list else "")
+            + prior_translations_block(prior, chunk)
             + "OCR TEXT:\n" + chunk
         )
 

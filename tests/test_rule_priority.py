@@ -13,17 +13,17 @@ def _ranks(block):
     return [line.split(". ", 1)[1] for line in block.splitlines()[1:]]
 
 
-def test_glossary_outranks_the_speaker_map_which_outranks_style():
+def test_glossary_outranks_the_setting_which_outranks_style():
     ranks = _ranks(rule_priority("Thai", "historical"))
     order = [next(i for i, r in enumerate(ranks) if r.startswith(word))
-             for word in ("The output format", "The glossary", "The speaker map", "The series setting",
+             for word in ("The output format", "The glossary", "The series setting",
                           "The speech particle rules", "The translation style", "The extra context")]
-    assert order == sorted(order) and len(ranks) == 7
+    assert order == sorted(order) and len(ranks) == 6
 
 
 def test_only_rules_the_prompt_contains_are_ranked():
     auto = rule_priority("Thai", "auto")
-    assert "series setting" not in auto and "speaker map" in auto
+    assert "series setting" not in auto and "speaker map" not in auto and "particle" in auto
     english = rule_priority("English", "historical")
     assert "speaker map" not in english and "particle" not in english
     assert _ranks(english)[0].endswith("written in English.")

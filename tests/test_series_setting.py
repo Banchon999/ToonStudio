@@ -11,10 +11,9 @@ import types
 
 import pytest
 
-from modules.translation.llm.base import BaseLLMTranslation
 from modules.utils import thai_speech
 from modules.utils.glossary import GlossaryEntry, GlossaryManager
-from modules.utils.speaker_map import Speaker, fix_particles, speaker_map_block, strip_polite
+from modules.utils.thai_particles import fix_particles, strip_polite
 from modules.utils.textblock import TextBlock
 
 
@@ -80,31 +79,6 @@ def test_a_changed_setting_changes_the_context_the_cache_is_keyed_on(tmp_path):
     assert SettingsPage.get_extra_context(page, "x").startswith("A wuxia story.\n\nSeries setting: historical")
 
 
-class Engine(BaseLLMTranslation):
-    def __init__(self, replies):
-        super().__init__()
-        self.replies = list(replies)
-        self.calls = []
-        self.source_lang, self.target_lang = "Korean", "Thai"
-
-    def _perform_translation(self, user_prompt, system_prompt, image):
-        self.calls.append((user_prompt, system_prompt))
-        return self.replies.pop(0)
-
-
-def test_a_historical_series_is_translated_and_fixed_in_its_own_register():
-    speakers = '{"blocks":[{"q":1,"speaker":"소연","gender":"female"},{"q":2,"speaker":"진우","gender":"male","mode":"thought"}]}'
-    translation = '{"block_0": "ผมไม่ไปครับ", "block_1": "ผมต้องไปครับ"}'
-    engine = Engine([speakers, translation])
-    engine.series_setting = "historical"
-    blocks = [block("나는 안 가요"), block("가야 해")]
-    engine.translate(blocks, None, "")
-    user_prompt, system_prompt = engine.calls[1]
-    assert "SETTING: HISTORICAL" in system_prompt
-    assert "it is เจ้าค่ะ/เจ้าคะ" in user_prompt and "self ข้า" in user_prompt
-    assert [b.translation for b in blocks] == ["ข้าไม่ไปเจ้าค่ะ", "ข้าต้องไป"]
-
-
 @pytest.mark.parametrize("text, gender, setting, fixed", [
     ("ผมไม่รู้ครับ", "female", "auto", "ฉันไม่รู้ค่ะ"),          # unchanged behaviour
     ("ผมไม่รู้ครับ", "female", "historical", "ข้าไม่รู้เจ้าค่ะ"),
@@ -121,8 +95,6 @@ def test_a_wrong_gender_word_becomes_the_settings_form(text, gender, setting, fi
 def test_a_thought_in_a_historical_series_thinks_in_khaa():
     assert strip_polite("ข้าน้อยต้องไปขอรับ", "historical") == "ข้าต้องไป"
     assert strip_polite("ผมต้องไปครับ") == "ฉันต้องไป"
-    text = speaker_map_block([Speaker("진우", "male", mode="thought")], "historical")
-    assert "self ข้า" in text and "never ข้าน้อย/ผม/ดิฉัน" in text
 
 
 @pytest.mark.parametrize("translation, setting, reason", [

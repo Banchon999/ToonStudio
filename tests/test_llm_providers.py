@@ -128,7 +128,7 @@ def test_deepseek_is_never_sent_the_page(post):
 
 
 # 400 from the providers themselves; 404 is what OpenRouter answered for
-# deepseek/deepseek-chat (measured), which lost the speaker map before.
+# deepseek/deepseek-chat (measured).
 @pytest.mark.parametrize("status", [400, 404, 422])
 def test_a_model_that_refuses_images_is_asked_again_without_and_not_sent_one_again(monkeypatch, status):
     p = Post(refuse_images=status)

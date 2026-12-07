@@ -457,90 +457,90 @@
 <context>
     <name>ComicTranslate</name>
     <message>
-        <location filename="../../controller.py" line="414"/>
+        <location filename="../../controller.py" line="418"/>
         <source>Open Folder</source>
         <translation>เปิดโฟลเดอร์</translation>
     </message>
     <message>
-        <location filename="../../controller.py" line="415"/>
+        <location filename="../../controller.py" line="419"/>
         <source>No supported images were found in the selected folder.</source>
         <translation>ไม่พบรูปภาพที่รองรับในโฟลเดอร์ที่เลือก</translation>
     </message>
     <message>
-        <location filename="../../controller.py" line="634"/>
+        <location filename="../../controller.py" line="643"/>
         <source>Glossary: {0}</source>
         <translation>Glossary: {0}</translation>
     </message>
     <message>
-        <location filename="../../controller.py" line="636"/>
+        <location filename="../../controller.py" line="645"/>
         <source>Style: {0}</source>
         <translation>สไตล์: {0}</translation>
     </message>
     <message>
-        <location filename="../../controller.py" line="709"/>
+        <location filename="../../controller.py" line="718"/>
         <source>Remove this font from favourites</source>
         <translation>นำฟอนต์นี้ออกจากรายการโปรด</translation>
     </message>
     <message>
-        <location filename="../../controller.py" line="710"/>
+        <location filename="../../controller.py" line="719"/>
         <source>Add this font to favourites</source>
         <translation>เพิ่มฟอนต์นี้ในรายการโปรด</translation>
     </message>
     <message>
-        <location filename="../../controller.py" line="724"/>
+        <location filename="../../controller.py" line="733"/>
         <source>No favourite fonts yet</source>
         <translation>ยังไม่มีฟอนต์โปรด</translation>
     </message>
     <message>
-        <location filename="../../controller.py" line="801"/>
-        <location filename="../../controller.py" line="882"/>
+        <location filename="../../controller.py" line="810"/>
+        <location filename="../../controller.py" line="891"/>
         <source>Translate All</source>
         <translation>แปลทั้งหมด</translation>
     </message>
     <message>
-        <location filename="../../controller.py" line="807"/>
+        <location filename="../../controller.py" line="816"/>
         <source>Run Workflow</source>
         <translation>เริ่มเวิร์กโฟลว์</translation>
     </message>
     <message>
-        <location filename="../../controller.py" line="826"/>
+        <location filename="../../controller.py" line="835"/>
         <source>Review</source>
         <translation>ตรวจงาน</translation>
     </message>
     <message>
-        <location filename="../../controller.py" line="965"/>
-        <location filename="../../controller.py" line="975"/>
+        <location filename="../../controller.py" line="974"/>
+        <location filename="../../controller.py" line="984"/>
         <source>Error</source>
         <translation>ข้อผิดพลาด</translation>
     </message>
     <message>
-        <location filename="../../controller.py" line="1236"/>
-        <location filename="../../controller.py" line="1247"/>
+        <location filename="../../controller.py" line="1245"/>
+        <location filename="../../controller.py" line="1256"/>
         <source>Downloading model file: {filename}</source>
         <translation>กำลังดาวน์โหลดไฟล์โมเดล: {filename}</translation>
     </message>
     <message>
-        <location filename="../../controller.py" line="1308"/>
+        <location filename="../../controller.py" line="1317"/>
         <source>Unsaved Changes</source>
         <translation>มีการเปลี่ยนแปลงที่ยังไม่ได้บันทึก</translation>
     </message>
     <message>
-        <location filename="../../controller.py" line="1309"/>
+        <location filename="../../controller.py" line="1318"/>
         <source>Save changes to this file?</source>
         <translation>บันทึกการเปลี่ยนแปลงของไฟล์นี้หรือไม่?</translation>
     </message>
     <message>
-        <location filename="../../controller.py" line="1310"/>
+        <location filename="../../controller.py" line="1319"/>
         <source>Save</source>
         <translation>บันทึก</translation>
     </message>
     <message>
-        <location filename="../../controller.py" line="1311"/>
+        <location filename="../../controller.py" line="1320"/>
         <source>Don&apos;t Save</source>
         <translation>ไม่บันทึก</translation>
     </message>
     <message>
-        <location filename="../../controller.py" line="1312"/>
+        <location filename="../../controller.py" line="1321"/>
         <source>Cancel</source>
         <translation>ยกเลิก</translation>
     </message>
@@ -2877,12 +2877,12 @@ Open Batch Report to see all skipped images and reasons.</source>
         <translation>ตัวแปล</translation>
     </message>
     <message>
-        <location filename="../../controller.py" line="1201"/>
+        <location filename="../../controller.py" line="1210"/>
         <source>Processing:</source>
         <translation>กำลังประมวลผล:</translation>
     </message>
     <message>
-        <location filename="../../controller.py" line="1204"/>
+        <location filename="../../controller.py" line="1213"/>
         <source>Archiving:</source>
         <translation>กำลังบีบอัด:</translation>
     </message>
@@ -3558,36 +3558,36 @@ This folder is separate from Auto-Recover snapshots.</source>
 <context>
     <name>SettingsPage</name>
     <message>
-        <location filename="../../app/ui/settings/settings_page.py" line="655"/>
+        <location filename="../../app/ui/settings/settings_page.py" line="670"/>
         <source>OK</source>
         <translation>ตกลง</translation>
     </message>
     <message>
-        <location filename="../../app/ui/settings/settings_page.py" line="664"/>
-        <location filename="../../app/ui/settings/settings_page.py" line="737"/>
+        <location filename="../../app/ui/settings/settings_page.py" line="679"/>
+        <location filename="../../app/ui/settings/settings_page.py" line="752"/>
         <source>Yes</source>
         <translation>ใช่</translation>
     </message>
     <message>
-        <location filename="../../app/ui/settings/settings_page.py" line="665"/>
-        <location filename="../../app/ui/settings/settings_page.py" line="738"/>
+        <location filename="../../app/ui/settings/settings_page.py" line="680"/>
+        <location filename="../../app/ui/settings/settings_page.py" line="753"/>
         <source>No</source>
         <translation>ไม่</translation>
     </message>
     <message>
-        <location filename="../../app/ui/settings/settings_page.py" line="674"/>
+        <location filename="../../app/ui/settings/settings_page.py" line="689"/>
         <source>Restart Required</source>
         <translation>ต้องเริ่มโปรแกรมใหม่</translation>
     </message>
     <message>
-        <location filename="../../app/ui/settings/settings_page.py" line="675"/>
+        <location filename="../../app/ui/settings/settings_page.py" line="690"/>
         <source>The application needs to restart for the language changes to take effect.
 Restart now?</source>
         <translation>ต้องเริ่มโปรแกรมใหม่เพื่อให้การเปลี่ยนภาษามีผล
 เริ่มใหม่ตอนนี้หรือไม่?</translation>
     </message>
     <message>
-        <location filename="../../app/ui/settings/settings_page.py" line="782"/>
+        <location filename="../../app/ui/settings/settings_page.py" line="797"/>
         <source>Cancel</source>
         <translation>ยกเลิก</translation>
     </message>
@@ -3668,69 +3668,69 @@ Restart now?</source>
         <translation type="vanished">รวม</translation>
     </message>
     <message>
-        <location filename="../../app/ui/settings/settings_page.py" line="714"/>
+        <location filename="../../app/ui/settings/settings_page.py" line="729"/>
         <source>Checking...</source>
         <translation>กำลังตรวจสอบ...</translation>
     </message>
     <message>
-        <location filename="../../app/ui/settings/settings_page.py" line="720"/>
-        <location filename="../../app/ui/settings/settings_page.py" line="757"/>
-        <location filename="../../app/ui/settings/settings_page.py" line="770"/>
+        <location filename="../../app/ui/settings/settings_page.py" line="735"/>
+        <location filename="../../app/ui/settings/settings_page.py" line="772"/>
+        <location filename="../../app/ui/settings/settings_page.py" line="785"/>
         <source>Check for Updates</source>
         <translation>ตรวจหาอัปเดต</translation>
     </message>
     <message>
-        <location filename="../../app/ui/settings/settings_page.py" line="730"/>
+        <location filename="../../app/ui/settings/settings_page.py" line="745"/>
         <source>Update Available</source>
         <translation>มีอัปเดตใหม่</translation>
     </message>
     <message>
-        <location filename="../../app/ui/settings/settings_page.py" line="733"/>
+        <location filename="../../app/ui/settings/settings_page.py" line="748"/>
         <source>A new version {version} is available.</source>
         <translation>มีเวอร์ชันใหม่ {version} พร้อมให้ใช้งาน</translation>
     </message>
     <message>
-        <location filename="../../app/ui/settings/settings_page.py" line="734"/>
+        <location filename="../../app/ui/settings/settings_page.py" line="749"/>
         <source>Release Notes</source>
         <translation>บันทึกการเปลี่ยนแปลง</translation>
     </message>
     <message>
-        <location filename="../../app/ui/settings/settings_page.py" line="742"/>
+        <location filename="../../app/ui/settings/settings_page.py" line="757"/>
         <source>Skip This Version</source>
         <translation>ข้ามเวอร์ชันนี้</translation>
     </message>
     <message>
-        <location filename="../../app/ui/settings/settings_page.py" line="760"/>
+        <location filename="../../app/ui/settings/settings_page.py" line="775"/>
         <source>Up to Date</source>
         <translation>เป็นเวอร์ชันล่าสุดแล้ว</translation>
     </message>
     <message>
-        <location filename="../../app/ui/settings/settings_page.py" line="761"/>
+        <location filename="../../app/ui/settings/settings_page.py" line="776"/>
         <source>You are using the latest version.</source>
         <translation>คุณกำลังใช้เวอร์ชันล่าสุดอยู่แล้ว</translation>
     </message>
     <message>
-        <location filename="../../app/ui/settings/settings_page.py" line="776"/>
+        <location filename="../../app/ui/settings/settings_page.py" line="791"/>
         <source>Update Error</source>
         <translation>อัปเดตผิดพลาด</translation>
     </message>
     <message>
-        <location filename="../../app/ui/settings/settings_page.py" line="782"/>
+        <location filename="../../app/ui/settings/settings_page.py" line="797"/>
         <source>Downloading update...</source>
         <translation>กำลังดาวน์โหลดอัปเดต...</translation>
     </message>
     <message>
-        <location filename="../../app/ui/settings/settings_page.py" line="803"/>
+        <location filename="../../app/ui/settings/settings_page.py" line="818"/>
         <source>Update downloaded to {path}. Show it in its folder? Unpack it and run Toon Studio from the new folder.</source>
         <translation>ดาวน์โหลดอัปเดตไว้ที่ {path} แล้ว เปิดโฟลเดอร์ที่เก็บไฟล์ไหม? แตกไฟล์แล้วเปิด Toon Studio จากโฟลเดอร์ใหม่</translation>
     </message>
     <message>
-        <location filename="../../app/ui/settings/settings_page.py" line="806"/>
+        <location filename="../../app/ui/settings/settings_page.py" line="821"/>
         <source>Download Complete</source>
         <translation>ดาวน์โหลดเสร็จสิ้น</translation>
     </message>
     <message>
-        <location filename="../../app/ui/settings/settings_page.py" line="800"/>
+        <location filename="../../app/ui/settings/settings_page.py" line="815"/>
         <source>Installer downloaded to {path}. Run it now?</source>
         <translation>ดาวน์โหลดตัวติดตั้งไปที่ {path} แล้ว เรียกใช้เลยหรือไม่?</translation>
     </message>
@@ -3756,19 +3756,19 @@ Restart now?</source>
     </message>
     <message>
         <location filename="../../app/ui/settings/settings_ui.py" line="87"/>
-        <location filename="../../app/ui/settings/settings_ui.py" line="180"/>
+        <location filename="../../app/ui/settings/settings_ui.py" line="181"/>
         <source>Resize</source>
         <translation>ย่อ/ขยาย</translation>
     </message>
     <message>
         <location filename="../../app/ui/settings/settings_ui.py" line="87"/>
-        <location filename="../../app/ui/settings/settings_ui.py" line="181"/>
+        <location filename="../../app/ui/settings/settings_ui.py" line="182"/>
         <source>Original</source>
         <translation>ขนาดเดิม</translation>
     </message>
     <message>
         <location filename="../../app/ui/settings/settings_ui.py" line="87"/>
-        <location filename="../../app/ui/settings/settings_ui.py" line="182"/>
+        <location filename="../../app/ui/settings/settings_ui.py" line="183"/>
         <source>Crop</source>
         <translation>ครอบตัด</translation>
     </message>
@@ -3786,19 +3786,19 @@ Restart now?</source>
     </message>
     <message>
         <location filename="../../app/ui/settings/settings_ui.py" line="89"/>
-        <location filename="../../app/ui/settings/settings_ui.py" line="185"/>
+        <location filename="../../app/ui/settings/settings_ui.py" line="186"/>
         <source>Left</source>
         <translation>ชิดซ้าย</translation>
     </message>
     <message>
         <location filename="../../app/ui/settings/settings_ui.py" line="89"/>
-        <location filename="../../app/ui/settings/settings_ui.py" line="186"/>
+        <location filename="../../app/ui/settings/settings_ui.py" line="187"/>
         <source>Center</source>
         <translation>กึ่งกลาง</translation>
     </message>
     <message>
         <location filename="../../app/ui/settings/settings_ui.py" line="89"/>
-        <location filename="../../app/ui/settings/settings_ui.py" line="187"/>
+        <location filename="../../app/ui/settings/settings_ui.py" line="188"/>
         <source>Right</source>
         <translation>ชิดขวา</translation>
     </message>
@@ -3806,7 +3806,7 @@ Restart now?</source>
         <location filename="../../app/ui/settings/settings_ui.py" line="96"/>
         <location filename="../../app/ui/settings/settings_ui.py" line="108"/>
         <location filename="../../app/ui/settings/settings_ui.py" line="145"/>
-        <location filename="../../app/ui/settings/settings_ui.py" line="190"/>
+        <location filename="../../app/ui/settings/settings_ui.py" line="191"/>
         <source>Custom</source>
         <translation>กำหนดเอง</translation>
     </message>
@@ -3851,13 +3851,13 @@ Restart now?</source>
     <message>
         <location filename="../../app/ui/settings/settings_ui.py" line="105"/>
         <location filename="../../app/ui/settings/settings_ui.py" line="147"/>
-        <location filename="../../app/ui/settings/settings_ui.py" line="191"/>
+        <location filename="../../app/ui/settings/settings_ui.py" line="192"/>
         <source>Deepseek</source>
         <translation>Deepseek</translation>
     </message>
     <message>
         <location filename="../../app/ui/settings/settings_ui.py" line="150"/>
-        <location filename="../../app/ui/settings/settings_ui.py" line="196"/>
+        <location filename="../../app/ui/settings/settings_ui.py" line="197"/>
         <source>DeepL</source>
         <translation>DeepL</translation>
     </message>
@@ -3868,7 +3868,7 @@ Restart now?</source>
     </message>
     <message>
         <location filename="../../app/ui/settings/settings_ui.py" line="155"/>
-        <location filename="../../app/ui/settings/settings_ui.py" line="198"/>
+        <location filename="../../app/ui/settings/settings_ui.py" line="199"/>
         <source>Yandex</source>
         <translation>Yandex</translation>
     </message>
@@ -3883,32 +3883,32 @@ Restart now?</source>
         <translation>Google Cloud Vision</translation>
     </message>
     <message>
-        <location filename="../../app/ui/settings/settings_ui.py" line="192"/>
+        <location filename="../../app/ui/settings/settings_ui.py" line="193"/>
         <source>Open AI GPT</source>
         <translation>Open AI GPT</translation>
     </message>
     <message>
-        <location filename="../../app/ui/settings/settings_ui.py" line="193"/>
+        <location filename="../../app/ui/settings/settings_ui.py" line="194"/>
         <source>Microsoft Azure</source>
         <translation>Microsoft Azure</translation>
     </message>
     <message>
-        <location filename="../../app/ui/settings/settings_ui.py" line="194"/>
+        <location filename="../../app/ui/settings/settings_ui.py" line="195"/>
         <source>Google Cloud</source>
         <translation>Google Cloud</translation>
     </message>
     <message>
-        <location filename="../../app/ui/settings/settings_ui.py" line="195"/>
+        <location filename="../../app/ui/settings/settings_ui.py" line="196"/>
         <source>Google Gemini</source>
         <translation>Google Gemini</translation>
     </message>
     <message>
-        <location filename="../../app/ui/settings/settings_ui.py" line="197"/>
+        <location filename="../../app/ui/settings/settings_ui.py" line="198"/>
         <source>Anthropic Claude</source>
         <translation>Anthropic Claude</translation>
     </message>
     <message>
-        <location filename="../../app/ui/settings/settings_ui.py" line="372"/>
+        <location filename="../../app/ui/settings/settings_ui.py" line="374"/>
         <source>Personalization</source>
         <translation>การปรับแต่งส่วนตัว</translation>
     </message>
@@ -3917,42 +3917,42 @@ Restart now?</source>
         <translation type="vanished">บัญชี</translation>
     </message>
     <message>
-        <location filename="../../app/ui/settings/settings_ui.py" line="372"/>
+        <location filename="../../app/ui/settings/settings_ui.py" line="374"/>
         <source>Tools</source>
         <translation>เครื่องมือ</translation>
     </message>
     <message>
-        <location filename="../../app/ui/settings/settings_ui.py" line="372"/>
+        <location filename="../../app/ui/settings/settings_ui.py" line="374"/>
         <source>LLMs</source>
         <translation>โมเดลภาษา (LLM)</translation>
     </message>
     <message>
-        <location filename="../../app/ui/settings/settings_ui.py" line="373"/>
+        <location filename="../../app/ui/settings/settings_ui.py" line="375"/>
         <source>Text Rendering</source>
         <translation>การแสดงผลข้อความ</translation>
     </message>
     <message>
-        <location filename="../../app/ui/settings/settings_ui.py" line="373"/>
+        <location filename="../../app/ui/settings/settings_ui.py" line="375"/>
         <source>Project</source>
         <translation>โปรเจกต์</translation>
     </message>
     <message>
-        <location filename="../../app/ui/settings/settings_ui.py" line="373"/>
+        <location filename="../../app/ui/settings/settings_ui.py" line="375"/>
         <source>Export</source>
         <translation>ส่งออก</translation>
     </message>
     <message>
-        <location filename="../../app/ui/settings/settings_ui.py" line="373"/>
+        <location filename="../../app/ui/settings/settings_ui.py" line="375"/>
         <source>Shortcuts</source>
         <translation>คีย์ลัด</translation>
     </message>
     <message>
-        <location filename="../../app/ui/settings/settings_ui.py" line="374"/>
+        <location filename="../../app/ui/settings/settings_ui.py" line="376"/>
         <source>Advanced</source>
         <translation>ขั้นสูง</translation>
     </message>
     <message>
-        <location filename="../../app/ui/settings/settings_ui.py" line="374"/>
+        <location filename="../../app/ui/settings/settings_ui.py" line="376"/>
         <source>About</source>
         <translation>เกี่ยวกับ</translation>
     </message>
@@ -4817,12 +4817,12 @@ whatever the toolbar happens to show (the toolbar follows the selected text).</s
 <context>
     <name>ToolsPage</name>
     <message>
-        <location filename="../../app/ui/settings/tools_page.py" line="29"/>
+        <location filename="../../app/ui/settings/tools_page.py" line="30"/>
         <source>Translator</source>
         <translation>ตัวแปล</translation>
     </message>
     <message>
-        <location filename="../../app/ui/settings/tools_page.py" line="32"/>
+        <location filename="../../app/ui/settings/tools_page.py" line="33"/>
         <source>Text Recognition</source>
         <translation>การอ่านข้อความ</translation>
     </message>
@@ -4833,27 +4833,27 @@ Pages in other languages are read by the Default engine for their language.</sou
 หน้าภาษาอื่นจะใช้ตัวอ่านค่าเริ่มต้นของภาษานั้น</translation>
     </message>
     <message>
-        <location filename="../../app/ui/settings/tools_page.py" line="43"/>
+        <location filename="../../app/ui/settings/tools_page.py" line="44"/>
         <source>Text Detector</source>
         <translation>ตัวตรวจจับข้อความ</translation>
     </message>
     <message>
-        <location filename="../../app/ui/settings/tools_page.py" line="47"/>
+        <location filename="../../app/ui/settings/tools_page.py" line="48"/>
         <source>Detector Confidence (%):</source>
         <translation>ค่าความมั่นใจของตัวตรวจจับ (%):</translation>
     </message>
     <message>
-        <location filename="../../app/ui/settings/tools_page.py" line="54"/>
+        <location filename="../../app/ui/settings/tools_page.py" line="55"/>
         <source>Lower values detect more (possibly noisy) text; higher values keep only confident detections.</source>
         <translation>ค่าต่ำจะตรวจจับข้อความได้มากขึ้น (แต่อาจมีสิ่งรบกวน) ค่าสูงจะเก็บเฉพาะผลที่มั่นใจ</translation>
     </message>
     <message>
-        <location filename="../../app/ui/settings/tools_page.py" line="61"/>
+        <location filename="../../app/ui/settings/tools_page.py" line="62"/>
         <source>Stitch neighboring pages during batch detection (long-strip chapters)</source>
         <translation>ต่อภาพหน้าข้างเคียงขณะตรวจจับแบบชุด (สำหรับตอนแบบภาพยาว)</translation>
     </message>
     <message>
-        <location filename="../../app/ui/settings/tools_page.py" line="64"/>
+        <location filename="../../app/ui/settings/tools_page.py" line="65"/>
         <source>For webtoon/strip chapters split into image files: adds part of the previous and next
 page as context when detecting text, so speech bubbles cut off at page borders are still found.
 Only pages with the same width are stitched.</source>
@@ -4862,12 +4862,12 @@ Only pages with the same width are stitched.</source>
 จะต่อเฉพาะหน้าที่มีความกว้างเท่ากันเท่านั้น</translation>
     </message>
     <message>
-        <location filename="../../app/ui/settings/tools_page.py" line="70"/>
+        <location filename="../../app/ui/settings/tools_page.py" line="71"/>
         <source>Draw text with Skia</source>
         <translation>วาดข้อความด้วย Skia</translation>
     </message>
     <message>
-        <location filename="../../app/ui/settings/tools_page.py" line="74"/>
+        <location filename="../../app/ui/settings/tools_page.py" line="75"/>
         <source>Lays out and draws translated text with Skia instead of Qt.
 On by default: it fits text to a bubble about twenty times faster,
 and the editor preview and the exported page match exactly.
@@ -4882,17 +4882,17 @@ Turn it off to go back to Qt&apos;s renderer; curved text uses Qt either way.</s
 ปิดเพื่อกลับไปใช้ตัววาดของ Qt ส่วนข้อความโค้งใช้ Qt เสมอ</translation>
     </message>
     <message>
-        <location filename="../../app/ui/settings/tools_page.py" line="82"/>
+        <location filename="../../app/ui/settings/tools_page.py" line="83"/>
         <source>Image Cleaning</source>
         <translation>การลบข้อความออกจากภาพ</translation>
     </message>
     <message>
-        <location filename="../../app/ui/settings/tools_page.py" line="85"/>
+        <location filename="../../app/ui/settings/tools_page.py" line="86"/>
         <source>Use the AI text segmentation model (more precise cleaning)</source>
         <translation>ใช้โมเดล AI แยกพิกเซลตัวอักษร (ลบข้อความแม่นยำขึ้น)</translation>
     </message>
     <message>
-        <location filename="../../app/ui/settings/tools_page.py" line="89"/>
+        <location filename="../../app/ui/settings/tools_page.py" line="90"/>
         <source>Works out which pixels are lettering with a neural model instead of by
 thresholding each box on its own. Much more accurate on text over artwork,
 gradients and screentone, and on coloured text.
@@ -4902,22 +4902,22 @@ Downloads a 90 MB model once, and adds a few seconds per page on CPU.</source>
 ดาวน์โหลดโมเดลขนาด 90 MB ครั้งเดียว และใช้เวลาเพิ่มไม่กี่วินาทีต่อหน้าเมื่อรันบน CPU</translation>
     </message>
     <message>
-        <location filename="../../app/ui/settings/tools_page.py" line="97"/>
+        <location filename="../../app/ui/settings/tools_page.py" line="98"/>
         <source>comic-text-detector — the whole page at once (default)</source>
         <translation>comic-text-detector — อ่านทั้งหน้าในครั้งเดียว (ค่าเริ่มต้น)</translation>
     </message>
     <message>
-        <location filename="../../app/ui/settings/tools_page.py" line="98"/>
+        <location filename="../../app/ui/settings/tools_page.py" line="99"/>
         <source>comic-text-mask — one text box at a time, lighter</source>
         <translation>comic-text-mask — อ่านทีละกล่องข้อความ ใช้แรมน้อยกว่า</translation>
     </message>
     <message>
-        <location filename="../../app/ui/settings/tools_page.py" line="101"/>
+        <location filename="../../app/ui/settings/tools_page.py" line="102"/>
         <source>Text segmentation model</source>
         <translation>โมเดลแยกพิกเซลตัวอักษร</translation>
     </message>
     <message>
-        <location filename="../../app/ui/settings/tools_page.py" line="108"/>
+        <location filename="../../app/ui/settings/tools_page.py" line="109"/>
         <source>comic-text-detector reads the whole page in one pass (~420 MB, a second or two
 a page). Its blurred view of the page is what lets cleaning take in the glow round
 white lettering, so it stays the default.
@@ -4930,12 +4930,12 @@ comic-text-mask อ่านแต่ละกล่องข้อความ�
 ดาวน์โหลด 57 MB) บนหน้าทดสอบลบข้อความบนลายภาพได้มากกว่าเล็กน้อย นอกนั้นเท่ากัน</translation>
     </message>
     <message>
-        <location filename="../../app/ui/settings/tools_page.py" line="118"/>
+        <location filename="../../app/ui/settings/tools_page.py" line="119"/>
         <source>Free AI model memory after 3 minutes with no work</source>
         <translation>คืนหน่วยความจำของโมเดล AI เมื่อไม่มีงาน 3 นาที</translation>
     </message>
     <message>
-        <location filename="../../app/ui/settings/tools_page.py" line="122"/>
+        <location filename="../../app/ui/settings/tools_page.py" line="123"/>
         <source>The detection, text and cleaning models take 1–1.5 GB of memory while loaded.
 With this on they are let go when nothing has run for 3 minutes — editing text,
 reading or a browser alongside get that memory back — and the next step loads
@@ -4946,12 +4946,12 @@ them again in a few seconds. Turn it off on a PC with plenty of memory.</source>
 เครื่องที่แรมเหลือเฟือปิดตัวเลือกนี้ได้</translation>
     </message>
     <message>
-        <location filename="../../app/ui/settings/tools_page.py" line="129"/>
+        <location filename="../../app/ui/settings/tools_page.py" line="130"/>
         <source>Tidy JPEG artefacts around cleaned text</source>
         <translation>เก็บงานรอยหยักจาก JPEG รอบข้อความที่ลบแล้ว</translation>
     </message>
     <message>
-        <location filename="../../app/ui/settings/tools_page.py" line="133"/>
+        <location filename="../../app/ui/settings/tools_page.py" line="134"/>
         <source>Smooths the ring of pixels just around each cleaned area, where a low-quality
 JPEG leaves a halo that inpainting blends into the patch. The rest of the page
 is left untouched, and an area whose surroundings are a flat fill is skipped
@@ -4962,73 +4962,73 @@ entirely — so a clean source loses nothing by leaving this on.</source>
 หากเปิดตัวเลือกนี้ทิ้งไว้</translation>
     </message>
     <message>
-        <location filename="../../app/ui/settings/tools_page.py" line="140"/>
+        <location filename="../../app/ui/settings/tools_page.py" line="141"/>
         <source>Text Mask Expansion (px):</source>
         <translation>ระยะขยายมาสก์ข้อความ (พิกเซล):</translation>
     </message>
     <message>
-        <location filename="../../app/ui/settings/tools_page.py" line="146"/>
+        <location filename="../../app/ui/settings/tools_page.py" line="147"/>
         <source>How far the text-removal mask grows past the detected glyphs.</source>
         <translation>มาสก์สำหรับลบข้อความจะขยายเลยขอบตัวอักษรที่ตรวจพบออกไปเท่าใด</translation>
     </message>
     <message>
-        <location filename="../../app/ui/settings/tools_page.py" line="153"/>
+        <location filename="../../app/ui/settings/tools_page.py" line="154"/>
         <source>Bubble Protection Inset (px):</source>
         <translation>ระยะเว้นขอบฟองคำพูด (พิกเซล):</translation>
     </message>
     <message>
-        <location filename="../../app/ui/settings/tools_page.py" line="159"/>
+        <location filename="../../app/ui/settings/tools_page.py" line="160"/>
         <source>Keeps the cleaning mask this many pixels away from the speech bubble outline.
 Increase it if cleaning eats into bubble borders.</source>
         <translation>เว้นระยะมาสก์ให้ห่างจากเส้นขอบฟองคำพูดตามจำนวนพิกเซลนี้
 เพิ่มค่านี้หากการลบข้อความกินเข้าไปในเส้นขอบฟอง</translation>
     </message>
     <message>
-        <location filename="../../app/ui/settings/tools_page.py" line="167"/>
+        <location filename="../../app/ui/settings/tools_page.py" line="168"/>
         <source>OCR Box Padding (%):</source>
         <translation>ระยะขยายกล่องก่อน OCR (%):</translation>
     </message>
     <message>
-        <location filename="../../app/ui/settings/tools_page.py" line="173"/>
+        <location filename="../../app/ui/settings/tools_page.py" line="174"/>
         <source>How much larger than the detected box the crop sent to text recognition is.
 Raise it when recognised text comes back clipped or garbled.</source>
         <translation>ภาพที่ตัดส่งให้ระบบอ่านข้อความจะใหญ่กว่ากล่องที่ตรวจจับได้เท่าใด
 เพิ่มค่านี้เมื่อข้อความที่อ่านได้ขาดหายหรืออ่านออกมามั่ว</translation>
     </message>
     <message>
-        <location filename="../../app/ui/settings/tools_page.py" line="179"/>
+        <location filename="../../app/ui/settings/tools_page.py" line="180"/>
         <source>Minimum (px):</source>
         <translation>อย่างน้อย (พิกเซล):</translation>
     </message>
     <message>
-        <location filename="../../app/ui/settings/tools_page.py" line="185"/>
+        <location filename="../../app/ui/settings/tools_page.py" line="186"/>
         <source>A percentage of a small box is still a small number of pixels, which is
 why tight boxes around short lines get clipped. This is the floor in pixels.</source>
         <translation>เปอร์เซ็นต์ของกล่องเล็กก็ยังเป็นพิกเซลจำนวนน้อยอยู่ดี กล่องที่รัดข้อความสั้น ๆ
 จึงถูกตัดขาด ค่านี้คือขั้นต่ำที่รับประกันเป็นพิกเซล</translation>
     </message>
     <message>
-        <location filename="../../app/ui/settings/tools_page.py" line="192"/>
+        <location filename="../../app/ui/settings/tools_page.py" line="193"/>
         <source>Inpainter</source>
         <translation>ตัวเติมภาพ</translation>
     </message>
     <message>
-        <location filename="../../app/ui/settings/tools_page.py" line="194"/>
+        <location filename="../../app/ui/settings/tools_page.py" line="195"/>
         <source>AOT</source>
         <translation>AOT</translation>
     </message>
     <message>
-        <location filename="../../app/ui/settings/tools_page.py" line="201"/>
+        <location filename="../../app/ui/settings/tools_page.py" line="202"/>
         <source>Send to the AI model (LaMa) — best, slowest</source>
         <translation>ส่งให้โมเดล AI (LaMa) — สวยสุด ช้าสุด</translation>
     </message>
     <message>
-        <location filename="../../app/ui/settings/tools_page.py" line="202"/>
+        <location filename="../../app/ui/settings/tools_page.py" line="203"/>
         <source>Spot heal — copy texture from nearby, no model, fast</source>
         <translation>ซ่อมจุด — คัดลอกลายจากบริเวณใกล้ ๆ ไม่ใช้โมเดล เร็ว</translation>
     </message>
     <message>
-        <location filename="../../app/ui/settings/tools_page.py" line="213"/>
+        <location filename="../../app/ui/settings/tools_page.py" line="214"/>
         <source>Smart Fill paints white bubbles and heals smooth backgrounds without any model.
 This decides what happens to lettering over texture:
 • AI model — LaMa rebuilds the texture. Best result, the slow part of Clean.
@@ -5045,12 +5045,12 @@ This decides what happens to lettering over texture:
 • ปล่อยไว้ — ตัวอักษรยังอยู่ ให้ลบเองด้วยแปรงซ่อมภาพหรือ clone</translation>
     </message>
     <message>
-        <location filename="../../app/ui/settings/tools_page.py" line="203"/>
+        <location filename="../../app/ui/settings/tools_page.py" line="204"/>
         <source>Leave as is — fix by hand</source>
         <translation>ปล่อยไว้ — แก้เองด้วยมือ</translation>
     </message>
     <message>
-        <location filename="../../app/ui/settings/tools_page.py" line="38"/>
+        <location filename="../../app/ui/settings/tools_page.py" line="39"/>
         <source>Reads Korean, English and Japanese pages, the whole block at once
 (~265 MB download on first use). Pages in other languages are read
 by the Default engine for their language.</source>
@@ -5059,75 +5059,106 @@ by the Default engine for their language.</source>
 จะใช้ตัวอ่านค่าเริ่มต้นของภาษานั้น</translation>
     </message>
     <message>
-        <location filename="../../app/ui/settings/tools_page.py" line="206"/>
+        <location filename="../../app/ui/settings/tools_page.py" line="207"/>
         <source>Smart Fill: text over screentone or artwork</source>
         <translation>Smart Fill: ตัวอักษรบนสกรีนโทนหรือลายภาพ</translation>
     </message>
     <message>
-        <location filename="../../app/ui/settings/tools_page.py" line="223"/>
+        <location filename="../../app/ui/settings/tools_page.py" line="224"/>
         <source>HD Strategy</source>
         <translation>กลยุทธ์สำหรับภาพความละเอียดสูง</translation>
     </message>
     <message>
-        <location filename="../../app/ui/settings/tools_page.py" line="225"/>
-        <location filename="../../app/ui/settings/tools_page.py" line="373"/>
+        <location filename="../../app/ui/settings/tools_page.py" line="226"/>
+        <location filename="../../app/ui/settings/tools_page.py" line="397"/>
         <source>Resize</source>
         <translation>ย่อ/ขยาย</translation>
     </message>
     <message>
-        <location filename="../../app/ui/settings/tools_page.py" line="235"/>
+        <location filename="../../app/ui/settings/tools_page.py" line="236"/>
         <source>Resize Limit:</source>
         <translation>ขีดจำกัดการย่อขนาด:</translation>
     </message>
     <message>
-        <location filename="../../app/ui/settings/tools_page.py" line="236"/>
+        <location filename="../../app/ui/settings/tools_page.py" line="237"/>
         <source>Resize the longer side of the image to a specific size,
 then do inpainting on the resized image.</source>
         <translation>ย่อด้านที่ยาวกว่าของภาพให้เหลือขนาดที่กำหนด
 แล้วจึงเติมภาพบนภาพที่ย่อแล้ว</translation>
     </message>
     <message>
-        <location filename="../../app/ui/settings/tools_page.py" line="252"/>
+        <location filename="../../app/ui/settings/tools_page.py" line="253"/>
         <source>Crop masking area from the original image to do inpainting.</source>
         <translation>ครอบตัดเฉพาะบริเวณมาสก์จากภาพต้นฉบับเพื่อนำไปเติมภาพ</translation>
     </message>
     <message>
-        <location filename="../../app/ui/settings/tools_page.py" line="254"/>
+        <location filename="../../app/ui/settings/tools_page.py" line="255"/>
         <source>Crop Margin:</source>
         <translation>ระยะขอบการครอบตัด:</translation>
     </message>
     <message>
-        <location filename="../../app/ui/settings/tools_page.py" line="264"/>
+        <location filename="../../app/ui/settings/tools_page.py" line="265"/>
         <source>Crop Trigger Size:</source>
         <translation>ขนาดที่เริ่มครอบตัด:</translation>
     </message>
     <message>
-        <location filename="../../app/ui/settings/tools_page.py" line="286"/>
+        <location filename="../../app/ui/settings/tools_page.py" line="289"/>
+        <source>Thai word breaking:</source>
+        <translation>การตัดคำภาษาไทย:</translation>
+    </message>
+    <message>
+        <location filename="../../app/ui/settings/tools_page.py" line="291"/>
+        <source>Dictionary (pythainlp)</source>
+        <translation>พจนานุกรม (pythainlp)</translation>
+    </message>
+    <message>
+        <location filename="../../app/ui/settings/tools_page.py" line="292"/>
+        <source>ICU (as Intl.Segmenter)</source>
+        <translation>ICU (แบบ Intl.Segmenter)</translation>
+    </message>
+    <message>
+        <location filename="../../app/ui/settings/tools_page.py" line="294"/>
+        <source>Where Thai lines may break when text is fitted to a bubble.
+Dictionary: pythainlp, the default.
+ICU: the word breaker browsers use (JavaScript&apos;s Intl.Segmenter).
+Applies to text rendered from now on.</source>
+        <translation>จุดที่บรรทัดภาษาไทยตัดได้ ตอนจัดข้อความให้พอดีบับเบิล
+พจนานุกรม: pythainlp (ค่าเริ่มต้น)
+ICU: ตัวตัดคำที่เบราว์เซอร์ใช้ (Intl.Segmenter ของ JavaScript)
+มีผลกับข้อความที่วาดหลังจากนี้</translation>
+    </message>
+    <message>
+        <location filename="../../app/ui/settings/tools_page.py" line="303"/>
+        <source>Needs the icu4py package: pip install icu4py</source>
+        <translation>ต้องติดตั้งแพ็กเกจ icu4py: pip install icu4py</translation>
+    </message>
+    <message>
+        <location filename="../../app/ui/settings/tools_page.py" line="309"/>
         <source>Use GPU</source>
         <translation>ใช้ GPU</translation>
     </message>
     <message>
-        <location filename="../../app/ui/settings/tools_page.py" line="346"/>
+        <location filename="../../app/ui/settings/tools_page.py" line="370"/>
         <source>{0} needs: {1}</source>
         <translation>{0} ต้องใช้: {1}</translation>
     </message>
     <message>
-        <location filename="../../app/ui/settings/tools_page.py" line="348"/>
+        <location filename="../../app/ui/settings/tools_page.py" line="372"/>
         <source>Install with: {0}</source>
         <translation>ติดตั้งด้วย: {0}</translation>
     </message>
     <message>
-        <location filename="../../app/ui/settings/tools_page.py" line="349"/>
+        <location filename="../../app/ui/settings/tools_page.py" line="373"/>
         <source>Restart the app afterwards.</source>
         <translation>ติดตั้งเสร็จแล้วเปิดแอปใหม่</translation>
     </message>
     <message>
-        <location filename="../../app/ui/settings/tools_page.py" line="374"/>
+        <location filename="../../app/ui/settings/tools_page.py" line="398"/>
         <source>Crop</source>
         <translation>ครอบตัด</translation>
     </message>
     <message>
-        <location filename="../../app/ui/settings/tools_page.py" line="375"/>
+        <location filename="../../app/ui/settings/tools_page.py" line="399"/>
         <source>Original</source>
         <translation>ขนาดเดิม</translation>
     </message>
@@ -5490,7 +5521,7 @@ It keeps the text readable on both light and dark artwork.</source>
         <translation type="vanished">แสดง/ซ่อนแผ่นปะจากการเติมภาพ (บริเวณที่ลบข้อความแล้ว)</translation>
     </message>
     <message>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="764"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="772"/>
         <source>Text</source>
         <translation>ข้อความ</translation>
     </message>
@@ -5558,19 +5589,19 @@ It keeps the text readable on both light and dark artwork.</source>
     </message>
     <message>
         <location filename="../../app/ui/main_window/builders/workspace.py" line="264"/>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="885"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="893"/>
         <source>Font Size</source>
         <translation>ขนาดฟอนต์</translation>
     </message>
     <message>
         <location filename="../../app/ui/main_window/builders/workspace.py" line="273"/>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="887"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="895"/>
         <source>Line Spacing</source>
         <translation>ระยะห่างบรรทัด</translation>
     </message>
     <message>
         <location filename="../../app/ui/main_window/builders/workspace.py" line="279"/>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="889"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="897"/>
         <source>Letter Spacing</source>
         <translation>ระยะห่างตัวอักษร</translation>
     </message>
@@ -5581,7 +5612,7 @@ It keeps the text readable on both light and dark artwork.</source>
     </message>
     <message>
         <location filename="../../app/ui/main_window/builders/workspace.py" line="300"/>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="893"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="901"/>
         <source>Font Color</source>
         <translation>สีฟอนต์</translation>
     </message>
@@ -5612,7 +5643,7 @@ It keeps the text readable on both light and dark artwork.</source>
     </message>
     <message>
         <location filename="../../app/ui/main_window/builders/workspace.py" line="335"/>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="962"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="970"/>
         <source>Outline Width</source>
         <translation>ความหนาเส้นขอบ</translation>
     </message>
@@ -5658,7 +5689,7 @@ It keeps the text readable on both light and dark artwork.</source>
     </message>
     <message>
         <location filename="../../app/ui/main_window/builders/workspace.py" line="386"/>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="1046"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="1054"/>
         <source>Gradient</source>
         <translation>ไล่เฉดสี</translation>
     </message>
@@ -5749,8 +5780,8 @@ It keeps the text readable on both light and dark artwork.</source>
     </message>
     <message>
         <location filename="../../app/ui/main_window/builders/workspace.py" line="435"/>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="870"/>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="1063"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="878"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="1071"/>
         <source>Style</source>
         <translation>สไตล์</translation>
     </message>
@@ -5761,7 +5792,7 @@ It keeps the text readable on both light and dark artwork.</source>
     </message>
     <message>
         <location filename="../../app/ui/main_window/builders/workspace.py" line="441"/>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="968"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="976"/>
         <source>Save…</source>
         <translation>บันทึก…</translation>
     </message>
@@ -5772,7 +5803,7 @@ It keeps the text readable on both light and dark artwork.</source>
     </message>
     <message>
         <location filename="../../app/ui/main_window/builders/workspace.py" line="443"/>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="970"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="978"/>
         <source>Delete</source>
         <translation>ลบ</translation>
     </message>
@@ -5787,102 +5818,107 @@ It keeps the text readable on both light and dark artwork.</source>
         <translation>เลื่อนภาพ</translation>
     </message>
     <message>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="453"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="457"/>
+        <source>Say this line as the other gender: swaps ครับ/ค่ะ, นะครับ/นะคะ and ผม/ฉัน/ดิฉัน in the translation (Thai)</source>
+        <translation>เปลี่ยนประโยคนี้เป็นอีกเพศ: สลับ ครับ/ค่ะ, นะครับ/นะคะ และ ผม/ฉัน/ดิฉัน ในคำแปล</translation>
+    </message>
+    <message>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="460"/>
         <source>Set for all</source>
         <translation>ใช้กับทุกหน้า</translation>
     </message>
     <message>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="455"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="462"/>
         <source>Sets the Source and Target Language on the current page for all pages</source>
         <translation>ตั้งภาษาต้นทางและปลายทางของหน้าปัจจุบันให้กับทุกหน้า</translation>
     </message>
     <message>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="460"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="467"/>
         <source>Draw or Select Text Boxes</source>
         <translation>วาดหรือเลือกกล่องข้อความ</translation>
     </message>
     <message>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="466"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="473"/>
         <source>Type your own text: click on the page to place a text box and start typing</source>
         <translation>พิมพ์ข้อความเอง: คลิกบนหน้าเพื่อวางกล่องข้อความแล้วเริ่มพิมพ์ได้ทันที</translation>
     </message>
     <message>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="472"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="479"/>
         <source>Delete Selected Box</source>
         <translation>ลบกล่องที่เลือก</translation>
     </message>
     <message>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="475"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="482"/>
         <source>Remove all the Boxes on the Image</source>
         <translation>ลบกล่องทั้งหมดบนภาพ</translation>
     </message>
     <message>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="480"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="487"/>
         <source>Draws all the Text Blocks in the existing Text Block List
 back on the Image (for further editing)</source>
         <translation>วาดกล่องข้อความทั้งหมดในรายการกลับลงบนภาพ
 (เพื่อแก้ไขต่อ)</translation>
     </message>
     <message>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="487"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="494"/>
         <source>Reduce the size of all blocks</source>
         <translation>ลดขนาดกล่องทั้งหมด</translation>
     </message>
     <message>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="498"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="505"/>
         <source>Increase the size of all blocks</source>
         <translation>เพิ่มขนาดกล่องทั้งหมด</translation>
     </message>
     <message>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="502"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="509"/>
         <source>Draw Brush Strokes for Cleaning Image</source>
         <translation>วาดเส้นแปรงเพื่อลบข้อความออกจากภาพ</translation>
     </message>
     <message>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="507"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="514"/>
         <source>Erase Brush Strokes</source>
         <translation>ลบเส้นแปรง</translation>
     </message>
     <message>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="513"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="520"/>
         <source>Paint over the page in a colour — to touch up what cleaning left behind.
 Alt+click picks a colour from the page. Stays inside the selection if there is one.</source>
         <translation>ระบายสีลงบนหน้า — ใช้เก็บงานส่วนที่การลบข้อความยังเหลือไว้
 Alt+คลิกเพื่อดูดสีจากหน้า ถ้ามีพื้นที่เลือก จะระบายอยู่ในพื้นที่นั้นเท่านั้น</translation>
     </message>
     <message>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="521"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="528"/>
         <source>Brush the original page back where cleaning or painting went too far.</source>
         <translation>ระบายเพื่อคืนภาพต้นฉบับในส่วนที่ลบหรือระบายเกินไป</translation>
     </message>
     <message>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="528"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="535"/>
         <source>Fill a flat area with the paint colour in one click — lettering inside it is left alone.
 Ctrl fills every area of that colour; Alt+click picks the colour.</source>
         <translation>เทสีพื้นเรียบด้วยคลิกเดียว — ตัวอักษรที่อยู่ข้างในจะไม่ถูกทับ
 กด Ctrl เพื่อเททุกพื้นที่ที่สีเดียวกัน กด Alt+คลิกเพื่อดูดสี</translation>
     </message>
     <message>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="536"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="543"/>
         <source>Paint over anything to remove it with the inpainter, right away — no Clean step.</source>
         <translation>ระบายทับสิ่งที่ต้องการลบ แล้วตัวลบภาพจะลบให้ทันที — ไม่ต้องกดขั้นลบข้อความ</translation>
     </message>
     <message>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="543"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="550"/>
         <source>Clone stamp: paint the page with a copy of another part of it.
 Alt+click where to copy from, then paint.</source>
         <translation>ตราประทับโคลน: ระบายหน้าด้วยสำเนาจากส่วนอื่นของหน้าเดียวกัน
 กด Alt แล้วคลิกจุดที่จะคัดลอกมา จากนั้นระบาย</translation>
     </message>
     <message>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="551"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="558"/>
         <source>Healing brush: like the clone stamp, but the copy takes on the brightness and colour around where you paint.
 Alt+click where to copy from, then paint.</source>
         <translation>แปรงซ่อมภาพ: เหมือนตราประทับโคลน แต่สำเนาจะปรับความสว่างและสีให้เข้ากับบริเวณที่ระบาย
 กด Alt แล้วคลิกจุดที่จะคัดลอกมา จากนั้นระบาย</translation>
     </message>
     <message>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="560"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="567"/>
         <source>Spot healing brush: paint over a mark and it is filled with texture
 found nearby (screentone, hatching, artwork), in the colour around it.
 No source to choose, no AI model. For a mark across the edge of a shape,
@@ -5893,19 +5929,19 @@ the AI inpaint brush rebuilds the edge better.</source>
 แปรง AI จะสร้างขอบกลับมาได้ดีกว่า</translation>
     </message>
     <message>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="569"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="576"/>
         <source>Pick the paint colour from the page.</source>
         <translation>ดูดสีสำหรับระบายจากหน้า</translation>
     </message>
     <message>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="575"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="582"/>
         <source>Select a rectangle: drag across the area.
 Shift adds to the selection, Alt takes away; a click without dragging deselects.</source>
         <translation>เลือกเป็นสี่เหลี่ยม: ลากคลุมพื้นที่
 กด Shift เพื่อเพิ่มพื้นที่เลือก กด Alt เพื่อตัดออก คลิกโดยไม่ลากเพื่อยกเลิกการเลือก</translation>
     </message>
     <message>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="583"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="590"/>
         <source>Select a speech bubble with one click: its inside and its lettering, never its outline.
 Works best after Detect, which finds where each bubble ends.
 Shift adds to the selection, Alt takes away.</source>
@@ -5914,7 +5950,7 @@ Shift adds to the selection, Alt takes away.</source>
 กด Shift เพื่อเพิ่มพื้นที่เลือก กด Alt เพื่อตัดออก</translation>
     </message>
     <message>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="593"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="600"/>
         <source>Select a whole region with one click — the inside of a bubble, a panel gutter, a flat area behind a sound effect.
 Hold Ctrl to take every region of that colour on the page at once;
 Shift adds to the selection, Alt takes away.</source>
@@ -5923,7 +5959,7 @@ Shift adds to the selection, Alt takes away.</source>
 กด Shift เพื่อเพิ่มพื้นที่เลือก กด Alt เพื่อตัดออก</translation>
     </message>
     <message>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="603"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="610"/>
         <source>Draw around an irregular shape a round brush cannot follow.
 Drag to trace it freehand, or click corner to corner for straight edges.
 Double-click or press Enter to close it; Escape to start over.
@@ -5934,81 +5970,81 @@ Shift adds to the selection, Alt takes away.</source>
 กด Shift เพื่อเพิ่มพื้นที่เลือก กด Alt เพื่อตัดออก</translation>
     </message>
     <message>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="614"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="621"/>
         <source>Clean white balloons: paint over the lettering of every plain white speech bubble on this page, in one step and without the AI.
 Runs Detect first if the page has not been detected. Bubbles that are not plain white are skipped.</source>
         <translation>ล้างบอลลูนขาว: ลบตัวอักษรในบอลลูนคำพูดสีขาวเรียบทุกอันในหน้านี้ในขั้นตอนเดียว โดยไม่ใช้ AI
 ถ้าหน้านี้ยังไม่ได้ตรวจจับ จะตรวจจับให้ก่อน บอลลูนที่ไม่ใช่สีขาวเรียบจะถูกข้าม</translation>
     </message>
     <message>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="766"/>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="879"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="774"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="887"/>
         <source>Character</source>
         <translation>ตัวอักษร</translation>
     </message>
     <message>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="768"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="776"/>
         <source>Layer Style</source>
         <translation>สไตล์เลเยอร์</translation>
     </message>
     <message>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="887"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="895"/>
         <source>Leading</source>
         <translation>ระยะบรรทัด</translation>
     </message>
     <message>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="889"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="897"/>
         <source>Tracking</source>
         <translation>ระยะตัวอักษร</translation>
     </message>
     <message>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="891"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="899"/>
         <source>Width %</source>
         <translation>ความกว้าง %</translation>
     </message>
     <message>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="893"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="901"/>
         <source>Colour</source>
         <translation>สี</translation>
     </message>
     <message>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="905"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="913"/>
         <source>All Caps</source>
         <translation>ตัวพิมพ์ใหญ่ทั้งหมด</translation>
     </message>
     <message>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="906"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="914"/>
         <source>Small Caps</source>
         <translation>ตัวพิมพ์ใหญ่ขนาดเล็ก</translation>
     </message>
     <message>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="907"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="915"/>
         <source>Superscript</source>
         <translation>ตัวยก</translation>
     </message>
     <message>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="908"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="916"/>
         <source>Subscript</source>
         <translation>ตัวห้อย</translation>
     </message>
     <message>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="909"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="917"/>
         <source>Strikethrough</source>
         <translation>ขีดฆ่า</translation>
     </message>
     <message>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="924"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="932"/>
         <source>Select words in the translation box (or inside the text on the page) to change only them.</source>
         <translation>คลุมคำในช่องคำแปล (หรือในข้อความบนภาพ) เพื่อเปลี่ยนเฉพาะคำนั้น</translation>
     </message>
     <message>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="767"/>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="931"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="775"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="939"/>
         <source>Paragraph</source>
         <translation>ย่อหน้า</translation>
     </message>
     <message>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="932"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="940"/>
         <source>Align</source>
         <translation>จัดแนว</translation>
     </message>
@@ -6017,32 +6053,32 @@ Runs Detect first if the page has not been detected. Bubbles that are not plain 
         <translation type="vanished">เส้นขอบ</translation>
     </message>
     <message>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="962"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="970"/>
         <source>Width</source>
         <translation>ความหนา</translation>
     </message>
     <message>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="966"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="974"/>
         <source>Apply a saved outline — colour, width and any extra strokes — to the selected text.</source>
         <translation>ใช้เส้นขอบที่บันทึกไว้ (สี ความหนา และเส้นขอบเพิ่ม) กับข้อความที่เลือก</translation>
     </message>
     <message>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="969"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="977"/>
         <source>Save the selected text&apos;s outline as a preset.</source>
         <translation>บันทึกเส้นขอบของข้อความที่เลือกเป็นพรีเซ็ต</translation>
     </message>
     <message>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="972"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="980"/>
         <source>Delete the chosen outline preset (built-in presets cannot be deleted).</source>
         <translation>ลบพรีเซ็ตเส้นขอบที่เลือก (ลบพรีเซ็ตของโปรแกรมไม่ได้)</translation>
     </message>
     <message>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="974"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="982"/>
         <source>Preset</source>
         <translation>พรีเซ็ต</translation>
     </message>
     <message>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="986"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="994"/>
         <source>Drop Shadow</source>
         <translation>เงา</translation>
     </message>
@@ -6055,301 +6091,301 @@ Runs Detect first if the page has not been detected. Bubbles that are not plain 
         <translation type="vanished">เลื่อน Y</translation>
     </message>
     <message>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="1007"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="1015"/>
         <source>Blur</source>
         <translation>เบลอ</translation>
     </message>
     <message>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="1014"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="1022"/>
         <source>Outer Glow</source>
         <translation>เรืองแสงรอบตัวอักษร</translation>
     </message>
     <message>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="1015"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="1023"/>
         <source>Glow</source>
         <translation>เรืองแสง</translation>
     </message>
     <message>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="1016"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="1024"/>
         <source>A soft halo of one colour around the text and its outline.</source>
         <translation>แสงฟุ้งนุ่มๆ สีเดียวรอบตัวอักษรและเส้นขอบ</translation>
     </message>
     <message>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="1018"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="1026"/>
         <source>Glow Color</source>
         <translation>สีเรืองแสง</translation>
     </message>
     <message>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="1023"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="1031"/>
         <source>Glow Size (px): how far the glow reaches</source>
         <translation>ขนาดเรืองแสง (px): แสงฟุ้งออกไปไกลแค่ไหน</translation>
     </message>
     <message>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="1028"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="1036"/>
         <source>Glow Strength (%)</source>
         <translation>ความเข้มเรืองแสง (%)</translation>
     </message>
     <message>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="1040"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="1048"/>
         <source>Strength</source>
         <translation>ความเข้ม</translation>
     </message>
     <message>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="1054"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="1062"/>
         <source>Direction: drag the needle toward where the second colour should be. Shift snaps to 15°.</source>
         <translation>ทิศ: ลากเข็มไปทางที่ต้องการให้สีที่สองอยู่ กด Shift ค้างเพื่อปัดทีละ 15°</translation>
     </message>
     <message>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="1058"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="1066"/>
         <source>Angle</source>
         <translation>มุม</translation>
     </message>
     <message>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="1062"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="1070"/>
         <source>Warp</source>
         <translation>บิดข้อความ</translation>
     </message>
     <message>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="1067"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="1075"/>
         <source>Bend</source>
         <translation>ระดับ</translation>
     </message>
     <message>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="1085"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="1093"/>
         <source>Color</source>
         <translation>สี</translation>
     </message>
     <message>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="1086"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="1094"/>
         <source>Gradients</source>
         <translation>ไล่สี</translation>
     </message>
     <message>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="1104"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="1112"/>
         <source>Pick into</source>
         <translation>ผลลัพธ์เป็น</translation>
     </message>
     <message>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="1110"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="1118"/>
         <source>Selection</source>
         <translation>พื้นที่เลือก</translation>
     </message>
     <message>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="1112"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="1120"/>
         <source>The magic wand and the lasso make a selection (marching ants); choose what to do with it from the buttons beside.</source>
         <translation>ไม้กายสิทธิ์และบ่วงบาศสร้างพื้นที่เลือก (เส้นประวิ่ง) แล้วเลือกว่าจะทำอะไรกับมันจากปุ่มข้างๆ</translation>
     </message>
     <message>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="1116"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="1124"/>
         <source>Mask</source>
         <translation>มาสก์</translation>
     </message>
     <message>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="1118"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="1126"/>
         <source>The magic wand and the lasso paint a red mask straight onto the page, for the Clean step.</source>
         <translation>ไม้กายสิทธิ์และบ่วงบาศระบายมาสก์สีแดงลงบนหน้าโดยตรง สำหรับขั้นลบข้อความ</translation>
     </message>
     <message>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="1129"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="1137"/>
         <source>Clean Selection</source>
         <translation>ลบในพื้นที่เลือก</translation>
     </message>
     <message>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="1131"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="1139"/>
         <source>Inpaint what is inside the selection with the current inpainter. Mask strokes on the page are left alone.</source>
         <translation>ลบข้อความในพื้นที่เลือกด้วยตัวลบภาพที่ตั้งไว้ มาสก์ที่ระบายไว้บนหน้าจะไม่ถูกแตะต้อง</translation>
     </message>
     <message>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="1134"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="1142"/>
         <source>To Mask</source>
         <translation>เป็นมาสก์</translation>
     </message>
     <message>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="1136"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="1144"/>
         <source>Turn the selection into a red mask stroke for the Clean step.</source>
         <translation>แปลงพื้นที่เลือกเป็นมาสก์สีแดงสำหรับขั้นลบข้อความ</translation>
     </message>
     <message>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="1138"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="1146"/>
         <source>Invert</source>
         <translation>กลับด้าน</translation>
     </message>
     <message>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="1139"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="1147"/>
         <source>Select everything that is not selected (Ctrl+Shift+I).</source>
         <translation>เลือกทุกส่วนที่ยังไม่ได้เลือก (Ctrl+Shift+I)</translation>
     </message>
     <message>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="1140"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="1148"/>
         <source>Deselect</source>
         <translation>ยกเลิกเลือก</translation>
     </message>
     <message>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="1141"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="1149"/>
         <source>Drop the selection (Ctrl+Shift+A).</source>
         <translation>ยกเลิกพื้นที่เลือก (Ctrl+Shift+A)</translation>
     </message>
     <message>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="1143"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="1151"/>
         <source>Modify</source>
         <translation>ปรับแต่ง</translation>
     </message>
     <message>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="1145"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="1153"/>
         <source>Grow, shrink, smooth or feather the selection by a number of pixels.</source>
         <translation>ขยาย หด ปรับเรียบ หรือเบลอขอบพื้นที่เลือกตามจำนวนพิกเซล</translation>
     </message>
     <message>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="1149"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="1157"/>
         <source>Grow…</source>
         <translation>ขยาย…</translation>
     </message>
     <message>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="1150"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="1158"/>
         <source>Shrink…</source>
         <translation>หด…</translation>
     </message>
     <message>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="1151"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="1159"/>
         <source>Smooth…</source>
         <translation>ปรับเรียบ…</translation>
     </message>
     <message>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="1152"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="1160"/>
         <source>Feather…</source>
         <translation>เบลอขอบ…</translation>
     </message>
     <message>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="1171"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="1179"/>
         <source>Paint colour (Alt+click the page to pick one)</source>
         <translation>สีสำหรับระบาย (Alt+คลิกบนหน้าเพื่อดูดสี)</translation>
     </message>
     <message>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="1174"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="1182"/>
         <source>Hardness</source>
         <translation>ความแข็งขอบ</translation>
     </message>
     <message>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="1180"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="1188"/>
         <source>Soft edge (left) to hard edge (right)</source>
         <translation>ขอบนุ่ม (ซ้าย) ถึงขอบคม (ขวา)</translation>
     </message>
     <message>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="992"/>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="1182"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="1000"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="1190"/>
         <source>Opacity</source>
         <translation>ความทึบ</translation>
     </message>
     <message>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="937"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="945"/>
         <source>Indent left</source>
         <translation>เยื้องซ้าย</translation>
     </message>
     <message>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="937"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="945"/>
         <source>Indent right</source>
         <translation>เยื้องขวา</translation>
     </message>
     <message>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="938"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="946"/>
         <source>First line</source>
         <translation>บรรทัดแรก</translation>
     </message>
     <message>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="939"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="947"/>
         <source>Space before</source>
         <translation>เว้นก่อน</translation>
     </message>
     <message>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="939"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="947"/>
         <source>Space after</source>
         <translation>เว้นหลัง</translation>
     </message>
     <message>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="956"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="964"/>
         <source>Text Stroke</source>
         <translation>เส้นขอบตัวอักษร</translation>
     </message>
     <message>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="996"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="1004"/>
         <source>Direction: drag the needle to where the shadow should fall. Shift snaps to 15°.</source>
         <translation>ทิศ: ลากเข็มไปทางที่ต้องการให้เงาตก กด Shift ค้างเพื่อปัดทีละ 15°</translation>
     </message>
     <message>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="999"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="1007"/>
         <source>Shadow Distance (px)</source>
         <translation>ระยะเงา (px)</translation>
     </message>
     <message>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="1003"/>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="1056"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="1011"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="1064"/>
         <source>Direction</source>
         <translation>ทิศทาง</translation>
     </message>
     <message>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="1005"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="1013"/>
         <source>Distance</source>
         <translation>ระยะ</translation>
     </message>
     <message>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="1190"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="1198"/>
         <source>Tolerance</source>
         <translation>ช่วงสี</translation>
     </message>
     <message>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="1196"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="1204"/>
         <source>How different a colour may be and still be filled</source>
         <translation>สีที่ต่างกันได้มากแค่ไหนแล้วยังถูกเทด้วย</translation>
     </message>
     <message>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="1198"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="1206"/>
         <source>Aligned</source>
         <translation>จัดแนว</translation>
     </message>
     <message>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="1200"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="1208"/>
         <source>On: every stroke keeps the same distance to where it copies from.
 Off: every stroke starts copying from the Alt+clicked point again.</source>
         <translation>เปิด: ทุกเส้นรักษาระยะห่างเดิมจากจุดที่คัดลอก
 ปิด: ทุกเส้นเริ่มคัดลอกจากจุดที่กด Alt+คลิกใหม่ทุกครั้ง</translation>
     </message>
     <message>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="1204"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="1212"/>
         <source>Lock offset</source>
         <translation>ล็อกระยะ</translation>
     </message>
     <message>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="1206"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="1214"/>
         <source>Keep the distance to the source across pages, until the next Alt+click —
 for the same mark in the same place on every page.</source>
         <translation>คงระยะห่างจากจุดคัดลอกไว้แม้เปลี่ยนหน้า จนกว่าจะกด Alt+คลิกใหม่ —
 สำหรับรอยเดียวกันที่อยู่ตำแหน่งเดิมทุกหน้า</translation>
     </message>
     <message>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="1214"/>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="1218"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="1222"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="1226"/>
         <source>Pen pressure</source>
         <translation>แรงกดปากกา</translation>
     </message>
     <message>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="885"/>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="1042"/>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="1219"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="893"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="1050"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="1227"/>
         <source>Size</source>
         <translation>ขนาด</translation>
     </message>
     <message>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="1221"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="1229"/>
         <source>A lighter touch paints a thinner line (tablet only)</source>
         <translation>กดเบาได้เส้นบางลง (เฉพาะเมาส์ปากกา)</translation>
     </message>
     <message>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="1222"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="1230"/>
         <source>Flow</source>
         <translation>ความเข้ม</translation>
     </message>
     <message>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="1224"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="1232"/>
         <source>A lighter touch paints more faintly (tablet only)</source>
         <translation>กดเบาได้สีจางลง (เฉพาะเมาส์ปากกา)</translation>
     </message>
@@ -6368,32 +6404,32 @@ Double-click or press Enter to close it; Escape to start over.</source>
 ดับเบิลคลิกหรือกด Enter เพื่อปิดรูป กด Escape เพื่อเริ่มใหม่</translation>
     </message>
     <message>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="619"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="626"/>
         <source>Remove all the brush strokes on the Image</source>
         <translation>ลบเส้นแปรงทั้งหมดบนภาพ</translation>
     </message>
     <message>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="626"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="633"/>
         <source>Brush/Eraser Size Slider</source>
         <translation>แถบปรับขนาดแปรง/ยางลบ</translation>
     </message>
     <message>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="684"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="691"/>
         <source>Box size</source>
         <translation>ขนาดกล่อง</translation>
     </message>
     <message>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="703"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="710"/>
         <source>Brush size</source>
         <translation>ขนาดแปรง</translation>
     </message>
     <message>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="769"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="777"/>
         <source>Layers</source>
         <translation>เลเยอร์</translation>
     </message>
     <message>
-        <location filename="../../app/ui/main_window/builders/workspace.py" line="765"/>
+        <location filename="../../app/ui/main_window/builders/workspace.py" line="773"/>
         <source>Glossary</source>
         <translation>คลังคำศัพท์</translation>
     </message>
@@ -7002,133 +7038,133 @@ It may have been moved, renamed, or deleted.
         <translation>อังกฤษ</translation>
     </message>
     <message>
-        <location filename="../../app/controllers/text.py" line="1044"/>
+        <location filename="../../app/controllers/text.py" line="1067"/>
         <source>+ Strokes</source>
         <translation>+ เส้นขอบ</translation>
     </message>
     <message>
-        <location filename="../../app/controllers/text.py" line="1044"/>
+        <location filename="../../app/controllers/text.py" line="1067"/>
         <source>Strokes: {0}</source>
         <translation>เส้นขอบ: {0} ชั้น</translation>
     </message>
     <message>
-        <location filename="../../app/controllers/text.py" line="1071"/>
+        <location filename="../../app/controllers/text.py" line="1094"/>
         <source>Thin black</source>
         <translation>ดำบาง</translation>
     </message>
     <message>
-        <location filename="../../app/controllers/text.py" line="1072"/>
+        <location filename="../../app/controllers/text.py" line="1095"/>
         <source>Thick black</source>
         <translation>ดำหนา</translation>
     </message>
     <message>
-        <location filename="../../app/controllers/text.py" line="1073"/>
+        <location filename="../../app/controllers/text.py" line="1096"/>
         <source>Thin white</source>
         <translation>ขาวบาง</translation>
     </message>
     <message>
-        <location filename="../../app/controllers/text.py" line="1074"/>
+        <location filename="../../app/controllers/text.py" line="1097"/>
         <source>Thick white</source>
         <translation>ขาวหนา</translation>
     </message>
     <message>
-        <location filename="../../app/controllers/text.py" line="1075"/>
+        <location filename="../../app/controllers/text.py" line="1098"/>
         <source>White, black edge</source>
         <translation>ขาว ขอบนอกดำ</translation>
     </message>
     <message>
-        <location filename="../../app/controllers/text.py" line="1076"/>
+        <location filename="../../app/controllers/text.py" line="1099"/>
         <source>Black, white edge</source>
         <translation>ดำ ขอบนอกขาว</translation>
     </message>
     <message>
-        <location filename="../../app/controllers/text.py" line="1108"/>
+        <location filename="../../app/controllers/text.py" line="1131"/>
         <source>Choose a preset…</source>
         <translation>เลือกพรีเซ็ต…</translation>
     </message>
     <message>
-        <location filename="../../app/controllers/text.py" line="1162"/>
-        <location filename="../../app/controllers/text.py" line="1167"/>
-        <location filename="../../app/controllers/text.py" line="1175"/>
+        <location filename="../../app/controllers/text.py" line="1185"/>
+        <location filename="../../app/controllers/text.py" line="1190"/>
+        <location filename="../../app/controllers/text.py" line="1198"/>
         <source>Save Outline Preset</source>
         <translation>บันทึกพรีเซ็ตเส้นขอบ</translation>
     </message>
     <message>
-        <location filename="../../app/controllers/text.py" line="1163"/>
+        <location filename="../../app/controllers/text.py" line="1186"/>
         <source>The selected text has no outline to save.</source>
         <translation>ข้อความที่เลือกไม่มีเส้นขอบให้บันทึก</translation>
     </message>
     <message>
-        <location filename="../../app/controllers/text.py" line="1167"/>
+        <location filename="../../app/controllers/text.py" line="1190"/>
         <source>Name for this outline:</source>
         <translation>ตั้งชื่อเส้นขอบนี้:</translation>
     </message>
     <message>
-        <location filename="../../app/controllers/text.py" line="1176"/>
+        <location filename="../../app/controllers/text.py" line="1199"/>
         <source>&quot;{0}&quot; is the name of a built-in preset. Choose another name.</source>
         <translation>&quot;{0}&quot; เป็นชื่อพรีเซ็ตของโปรแกรม กรุณาตั้งชื่ออื่น</translation>
     </message>
     <message>
-        <location filename="../../app/controllers/text.py" line="1191"/>
-        <location filename="../../app/controllers/text.py" line="1196"/>
+        <location filename="../../app/controllers/text.py" line="1214"/>
+        <location filename="../../app/controllers/text.py" line="1219"/>
         <source>Delete Outline Preset</source>
         <translation>ลบพรีเซ็ตเส้นขอบ</translation>
     </message>
     <message>
-        <location filename="../../app/controllers/text.py" line="1192"/>
+        <location filename="../../app/controllers/text.py" line="1215"/>
         <source>Built-in presets cannot be deleted.</source>
         <translation>ลบพรีเซ็ตของโปรแกรมไม่ได้</translation>
     </message>
     <message>
-        <location filename="../../app/controllers/text.py" line="1197"/>
+        <location filename="../../app/controllers/text.py" line="1220"/>
         <source>Delete the outline preset &quot;{0}&quot;?</source>
         <translation>ลบพรีเซ็ตเส้นขอบ &quot;{0}&quot; ใช่ไหม?</translation>
     </message>
     <message>
-        <location filename="../../app/controllers/text.py" line="1212"/>
+        <location filename="../../app/controllers/text.py" line="1235"/>
         <source>Choose a style…</source>
         <translation>เลือกสไตล์…</translation>
     </message>
     <message>
-        <location filename="../../app/controllers/text.py" line="1239"/>
+        <location filename="../../app/controllers/text.py" line="1262"/>
         <source>Apply style {0}</source>
         <translation>ใช้สไตล์ {0}</translation>
     </message>
     <message>
-        <location filename="../../app/controllers/text.py" line="1257"/>
-        <location filename="../../app/controllers/text.py" line="1266"/>
-        <location filename="../../app/controllers/text.py" line="1272"/>
+        <location filename="../../app/controllers/text.py" line="1280"/>
+        <location filename="../../app/controllers/text.py" line="1289"/>
+        <location filename="../../app/controllers/text.py" line="1295"/>
         <source>Save Style</source>
         <translation>บันทึกสไตล์</translation>
     </message>
     <message>
-        <location filename="../../app/controllers/text.py" line="1257"/>
+        <location filename="../../app/controllers/text.py" line="1280"/>
         <source>Name for this style:</source>
         <translation>ชื่อสไตล์นี้:</translation>
     </message>
     <message>
-        <location filename="../../app/controllers/text.py" line="1267"/>
+        <location filename="../../app/controllers/text.py" line="1290"/>
         <source>&quot;{0}&quot; is the name of a built-in style. Choose another name.</source>
         <translation>&quot;{0}&quot; เป็นชื่อของสไตล์ในตัว โปรดตั้งชื่ออื่น</translation>
     </message>
     <message>
-        <location filename="../../app/controllers/text.py" line="1273"/>
+        <location filename="../../app/controllers/text.py" line="1296"/>
         <source>Replace the style &quot;{0}&quot;?</source>
         <translation>แทนที่สไตล์ &quot;{0}&quot; หรือไม่?</translation>
     </message>
     <message>
-        <location filename="../../app/controllers/text.py" line="1291"/>
-        <location filename="../../app/controllers/text.py" line="1295"/>
+        <location filename="../../app/controllers/text.py" line="1314"/>
+        <location filename="../../app/controllers/text.py" line="1318"/>
         <source>Delete Style</source>
         <translation>ลบสไตล์</translation>
     </message>
     <message>
-        <location filename="../../app/controllers/text.py" line="1291"/>
+        <location filename="../../app/controllers/text.py" line="1314"/>
         <source>Built-in styles cannot be deleted.</source>
         <translation>สไตล์ในตัวลบไม่ได้</translation>
     </message>
     <message>
-        <location filename="../../app/controllers/text.py" line="1295"/>
+        <location filename="../../app/controllers/text.py" line="1318"/>
         <source>Delete the style &quot;{0}&quot;?</source>
         <translation>ลบสไตล์ &quot;{0}&quot; หรือไม่?</translation>
     </message>
@@ -7137,7 +7173,7 @@ It may have been moved, renamed, or deleted.
     <name>self.settings.ui</name>
     <message>
         <location filename="../../modules/ocr/processor.py" line="173"/>
-        <location filename="../../modules/translation/processor.py" line="69"/>
+        <location filename="../../modules/translation/processor.py" line="68"/>
         <source>GPT-4.1-mini</source>
         <translation>GPT-4.1-mini</translation>
     </message>
@@ -7162,57 +7198,57 @@ It may have been moved, renamed, or deleted.
         <translation>ค่าเริ่มต้น</translation>
     </message>
     <message>
-        <location filename="../../modules/translation/processor.py" line="65"/>
+        <location filename="../../modules/translation/processor.py" line="64"/>
         <source>Custom</source>
         <translation>กำหนดเอง</translation>
     </message>
     <message>
-        <location filename="../../modules/translation/processor.py" line="66"/>
+        <location filename="../../modules/translation/processor.py" line="65"/>
         <source>OpenRouter</source>
         <translation>OpenRouter</translation>
     </message>
     <message>
-        <location filename="../../modules/translation/processor.py" line="67"/>
+        <location filename="../../modules/translation/processor.py" line="66"/>
         <source>Deepseek</source>
         <translation>Deepseek</translation>
     </message>
     <message>
-        <location filename="../../modules/translation/processor.py" line="68"/>
+        <location filename="../../modules/translation/processor.py" line="67"/>
         <source>GPT-4.1</source>
         <translation>GPT-4.1</translation>
     </message>
     <message>
-        <location filename="../../modules/translation/processor.py" line="70"/>
+        <location filename="../../modules/translation/processor.py" line="69"/>
         <source>Claude-4.6-Sonnet</source>
         <translation>Claude-4.6-Sonnet</translation>
     </message>
     <message>
-        <location filename="../../modules/translation/processor.py" line="71"/>
+        <location filename="../../modules/translation/processor.py" line="70"/>
         <source>Claude-4.5-Haiku</source>
         <translation>Claude-4.5-Haiku</translation>
     </message>
     <message>
-        <location filename="../../modules/translation/processor.py" line="72"/>
+        <location filename="../../modules/translation/processor.py" line="71"/>
         <source>Gemini-3.1-Flash-Lite</source>
         <translation>Gemini-3.1-Flash-Lite</translation>
     </message>
     <message>
-        <location filename="../../modules/translation/processor.py" line="73"/>
+        <location filename="../../modules/translation/processor.py" line="72"/>
         <source>Gemini-2.5-Pro</source>
         <translation>Gemini-2.5-Pro</translation>
     </message>
     <message>
-        <location filename="../../modules/translation/processor.py" line="74"/>
+        <location filename="../../modules/translation/processor.py" line="73"/>
         <source>Microsoft Translator</source>
         <translation>Microsoft Translator</translation>
     </message>
     <message>
-        <location filename="../../modules/translation/processor.py" line="75"/>
+        <location filename="../../modules/translation/processor.py" line="74"/>
         <source>DeepL</source>
         <translation>DeepL</translation>
     </message>
     <message>
-        <location filename="../../modules/translation/processor.py" line="76"/>
+        <location filename="../../modules/translation/processor.py" line="75"/>
         <source>Yandex</source>
         <translation>Yandex</translation>
     </message>
@@ -7229,13 +7265,13 @@ It may have been moved, renamed, or deleted.
 <context>
     <name>self.ui</name>
     <message>
-        <location filename="../../app/ui/settings/settings_page.py" line="324"/>
+        <location filename="../../app/ui/settings/settings_page.py" line="336"/>
         <source>Resize</source>
         <extracomment>Marks that the &quot;Skia on by default&quot; change has been applied to this profile. Bump the suffix only if a later default change needs to reach existing users again.</extracomment>
         <translation>ย่อ/ขยาย</translation>
     </message>
     <message>
-        <location filename="../../app/ui/settings/settings_page.py" line="326"/>
+        <location filename="../../app/ui/settings/settings_page.py" line="338"/>
         <source>Crop</source>
         <translation>ครอบตัด</translation>
     </message>

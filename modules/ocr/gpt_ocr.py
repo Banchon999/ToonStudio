@@ -1,11 +1,33 @@
+import json
+import logging
+
 import numpy as np
 import requests
-import json
 
 from .base import OCREngine
 from ..utils.textblock import TextBlock
 from .crop_utils import llm_ocr_bounds
-from ..utils.translator_utils import MODEL_MAP
+from ..utils.translator_utils import MODEL_MAP, ReplyParseError, parse_reply_json
+
+logger = logging.getLogger(__name__)
+
+#: Crops read in one request. One request per block was ~1.5 s each, ~22 s
+#: for a 15-block page (docs/performance-notes.md); the Pure Chrome extension
+#: sends six crops at a time, numbered, and asks for a JSON answer.
+OCR_BATCH = 6
+
+PROMPT_ONE = "Write out the text in this image. Do NOT Translate. Do not write anything else"
+
+
+def batch_prompt(count: int) -> str:
+    keys = ", ".join(f'"block_{i}": "..."' for i in range(min(count, 2)))
+    return (
+        f"You get {count} images, cut from a comic page and numbered block_0 to block_{count - 1}. "
+        "For EACH image write out the text in it exactly as written. Do NOT translate, do not "
+        "describe the picture, do not correct spelling; if an image has no text, give \"\". "
+        "Each image is separate — never move words from one image to another. "
+        f"Reply with JSON only, one key per image: {{{keys}{', ...' if count > 2 else ''}}}"
+    )
 
 
 class GPTOCR(OCREngine):
@@ -47,6 +69,7 @@ class GPTOCR(OCREngine):
         Returns:
             List of updated TextBlock objects with recognized text
         """
+        crops: list[tuple[TextBlock, str]] = []
         for blk in blk_list:
             bounds = llm_ocr_bounds(
                 img, blk, blk_list, self.expansion_percentage,
@@ -55,18 +78,71 @@ class GPTOCR(OCREngine):
             if bounds is None:
                 continue
             x1, y1, x2, y2 = bounds
-
-            # Check if coordinates are valid
             if x1 < x2 and y1 < y2 and x1 >= 0 and y1 >= 0 and x2 <= img.shape[1] and y2 <= img.shape[0]:
-                # Crop image and encode
-                cropped_img = img[y1:y2, x1:x2]
-                img_to_gpt = self.encode_image(cropped_img)
-                
-                # Get OCR result from GPT
-                blk.text = self._get_gpt_ocr(img_to_gpt)
-                
+                crops.append((blk, self.encode_image(img[y1:y2, x1:x2])))
+
+        batch = max(1, int(getattr(self, "batch_size", OCR_BATCH) or 1))
+        for start in range(0, len(crops), batch):
+            group = crops[start:start + batch]
+            texts = self._get_gpt_ocr_batch([b64 for _, b64 in group]) if len(group) > 1 else None
+            for i, (blk, b64) in enumerate(group):
+                text = texts.get(i) if texts is not None else None
+                # A crop the batch answer left out is read on its own.
+                blk.text = text if text is not None else self._get_gpt_ocr(b64)
         return blk_list
-    
+
+    def _post(self, content: list, max_tokens: int) -> str | None:
+        """The reply's text, or None after printing why there is none."""
+        if not self.api_key:
+            raise ValueError("API key not initialized. Call initialize() first.")
+        payload = {
+            "model": self.model,
+            "messages": [{"role": "user", "content": content}],
+            self.MAX_TOKENS_PARAM: max_tokens,
+        }
+        response = requests.post(
+            self.api_base_url,
+            headers=self.request_headers(),
+            data=json.dumps(payload),
+            timeout=max(20, getattr(self, "timeout", 20)),
+        )
+        if response.status_code == 200:
+            return response.json()['choices'][0]['message']['content'] or ""
+        print(f"API error: {response.status_code} {response.text}")
+        return None
+
+    def _get_gpt_ocr_batch(self, images: list[str]) -> dict[int, str] | None:
+        """Several crops read in one request: {index: text}, or None.
+
+        None (a refused request or an unreadable reply) sends every crop of
+        the group to the one-at-a-time request instead; an index missing
+        from the reply sends just that crop.
+        """
+        content: list = [{"type": "text", "text": batch_prompt(len(images))}]
+        for i, b64 in enumerate(images):
+            content.append({"type": "text", "text": f"block_{i}:"})
+            content.append({"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{b64}"}})
+        try:
+            reply = self._post(content, self.max_tokens)
+        except requests.RequestException as e:
+            logger.warning("Batched OCR request failed (%s); reading the crops one at a time", e)
+            return None
+        if reply is None:
+            return None
+        try:
+            parsed = parse_reply_json(reply)
+        except ReplyParseError as e:
+            logger.warning("Batched OCR reply could not be read (%s); reading the crops one at a time", e)
+            return None
+        out: dict[int, str] = {}
+        for i in range(len(images)):
+            value = parsed.get(f"block_{i}", parsed.get(str(i)))
+            if isinstance(value, dict):
+                value = value.get("text", "")
+            if isinstance(value, str):
+                out[i] = " ".join(value.split("\n")).strip() if "\n" in value else value.strip()
+        return out
+
     def request_headers(self) -> dict:
         return {
             "Content-Type": "application/json",
@@ -83,38 +159,11 @@ class GPTOCR(OCREngine):
         Returns:
             OCR result text
         """
-        if not self.api_key:
-            raise ValueError("API key not initialized. Call initialize() first.")
-            
-        # Prepare request payload
-        payload = {
-            "model": self.model,
-            "messages": [
-                {
-                    "role": "user",
-                    "content": [
-                        {"type": "text", "text": "Write out the text in this image. Do NOT Translate. Do not write anything else"},
-                        {"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{base64_image}"}}
-                    ]
-                }
-            ],
-            self.MAX_TOKENS_PARAM: self.max_tokens,
-        }
-        
-        # Make POST request to OpenAI API
-        response = requests.post(
-            self.api_base_url,
-            headers=self.request_headers(),
-            data=json.dumps(payload),
-            timeout=20
-        )
-        
-        # Parse response
-        if response.status_code == 200:
-            response_json = response.json()
-            text = response_json['choices'][0]['message']['content']
-            # Replace newlines with spaces
-            return text.replace('\n', ' ') if '\n' in text else text
-        else:
-            print(f"API error: {response.status_code} {response.text}")
+        text = self._post([
+            {"type": "text", "text": PROMPT_ONE},
+            {"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{base64_image}"}},
+        ], self.max_tokens)
+        if text is None:
             return ""
+        # Replace newlines with spaces
+        return text.replace('\n', ' ') if '\n' in text else text

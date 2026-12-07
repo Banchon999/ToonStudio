@@ -4,7 +4,6 @@ import numpy as np
 
 from ..utils.textblock import TextBlock
 from ..utils.thai_speech import check_speech, targets_thai
-from ..utils.speaker_map import Character
 from ..utils.translator_utils import join_translation_line_breaks
 from .base import LLMTranslation
 from .factory import TranslationFactory
@@ -104,9 +103,9 @@ class Translator:
         """
         if self.is_llm_engine:
             # LLM translators need image and extra context
-            self.engine.speaker_characters = self._speaker_characters()
             self.engine.series_setting = self._series_setting()
             result = self.engine.translate(blk_list, image, extra_context)
+            self._enforce_glossary(result if result is not None else blk_list, image, extra_context)
         else:
             # Text-based translators only need the text blocks
             result = self.engine.translate(blk_list)
@@ -115,39 +114,62 @@ class Translator:
         join_translation_line_breaks(result if result is not None else blk_list)
         return result
 
+    def _enforce_glossary(self, blk_list: list[TextBlock], image, extra_context: str) -> int:
+        """Ask once more for blocks whose translation left out a glossary term.
+
+        A name translated its own way on one page and the glossary's way on
+        the next is what readers notice ("the name keeps changing"), and the
+        check after translation only warned. The failing blocks are sent
+        again alone, each with the terms it must contain spelled out; a new
+        translation is kept only where it now has them. Returns how many
+        blocks were fixed. Never fatal: the first translation stands.
+        """
+        try:
+            manager = self.settings.ui.glossary_page.manager
+        except AttributeError:
+            return 0
+        if manager is None or not hasattr(self.engine, "retranslate_with_terms"):
+            return 0
+        try:
+            issues = manager.check_translation(blk_list)
+        except Exception:  # noqa: BLE001 - a check must never stop a translation
+            logger.exception("Glossary check failed")
+            return 0
+        if not issues:
+            return 0
+        required: dict[int, list[tuple[str, str]]] = {}
+        for issue in issues:
+            pair = (issue.seen_as or issue.source_term, issue.expected)
+            if pair not in required.setdefault(issue.block_index, []):
+                required[issue.block_index].append(pair)
+        indexes = sorted(required)
+        subset = [blk_list[i] for i in indexes]
+        before = [(b.translation, getattr(b, "speaker", ""), getattr(b, "speaker_gender", "")) for b in subset]
+        logger.info("Asking again for %d block(s) that left out glossary terms", len(subset))
+        try:
+            self.engine.retranslate_with_terms(subset, [required[i] for i in indexes], image, extra_context)
+        except Exception as e:  # noqa: BLE001
+            logger.warning("Asking again for glossary terms failed: %s", e)
+            for blk, (t, sp, g) in zip(subset, before):
+                blk.translation, blk.speaker, blk.speaker_gender = t, sp, g
+            return 0
+        still = {issue.block_index for issue in manager.check_translation(subset)}
+        fixed = 0
+        for i, (blk, (t, sp, g)) in enumerate(zip(subset, before)):
+            if i in still or not (blk.translation or "").strip():
+                blk.translation, blk.speaker, blk.speaker_gender = t, sp, g
+            else:
+                fixed += 1
+        if fixed:
+            logger.info("Glossary terms put back in %d block(s)", fixed)
+        return fixed
+
     def _series_setting(self) -> str:
         """The glossary profile's setting, "auto" when there is none."""
         try:
             return self.settings.ui.glossary_page.manager.setting or "auto"
         except AttributeError:
             return "auto"
-
-    def _speaker_characters(self) -> list:
-        """The glossary's characters with a gender, under every name they go by.
-
-        Their gender overrides whatever the speaker request guesses. Each
-        alias and Korean given name is listed as its own form, so a speaker
-        reported as "미나" is matched to 서미나.
-        """
-        try:
-            manager = self.settings.ui.glossary_page.manager
-        except AttributeError:
-            return []
-        if manager is None or not getattr(manager, "enabled", True):
-            return []
-        chars = [
-            Character(e.source, e.target, e.gender)
-            for e in manager.entries
-            if e.type == "character" and e.gender in ("male", "female")
-        ]
-        try:
-            aliases = manager.alias_entries()
-        except Exception:  # noqa: BLE001 - names are a bonus, never a failure
-            aliases = []
-        for stand_in, owner, own_target in aliases:
-            if owner.type == "character" and owner.gender in ("male", "female"):
-                chars.append(Character(stand_in.source, own_target or owner.target, owner.gender))
-        return chars
 
     def check_glossary(self, blk_list: list[TextBlock]) -> list:
         """What is wrong with the translation of blk_list, as warnings.

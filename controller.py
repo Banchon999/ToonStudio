@@ -272,6 +272,7 @@ class ComicTranslate(ComicTranslateUI):
         self.chapter_queue_button.clicked.connect(lambda: self.open_chapter_queue())
         self.batch_report_button.clicked.connect(self.show_latest_batch_report)
         self.set_all_button.clicked.connect(self.text_ctrl.set_src_trg_all)
+        self.swap_particles_button.clicked.connect(self.text_ctrl.swap_polite_particles)
         self.clear_rectangles_button.clicked.connect(self.image_viewer.clear_rectangles)
         self.clear_brush_strokes_button.clicked.connect(self.image_viewer.clear_brush_strokes)
         self.draw_blklist_blks.clicked.connect(self.restore_text_blocks)

@@ -394,6 +394,29 @@ class TextController:
             self.main.curr_tblock.translation = self.main.t_text_edit.toPlainText()
             self.main.mark_project_dirty()
 
+    def swap_polite_particles(self):
+        """The translation box's line, said by the other gender (ครับ↔ค่ะ).
+
+        Written into the box as one edit, so it reaches the text item the
+        way typing does and Ctrl+Z in the box takes it back.
+        """
+        from modules.utils.thai_particles import swap_gender
+
+        edit = self.main.t_text_edit
+        text = edit.toPlainText()
+        try:
+            setting = self.main.settings_page.ui.glossary_page.manager.setting or "auto"
+        except AttributeError:
+            setting = "auto"
+        swapped = swap_gender(text, setting)
+        if swapped == text:
+            return
+        cursor = edit.textCursor()
+        cursor.beginEditBlock()
+        cursor.select(QTextCursor.SelectionType.Document)
+        cursor.insertText(swapped)
+        cursor.endEditBlock()
+
     def update_text_block_from_edit(self):
         self._is_updating_from_edit = True
         try:
