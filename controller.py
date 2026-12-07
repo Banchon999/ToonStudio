@@ -196,6 +196,9 @@ class ComicTranslate(ComicTranslateUI):
         self.settings_page.ui.skia_text_checkbox.stateChanged.connect(
             lambda _state: self.apply_text_engine()
         )
+        self.settings_page.ui.thai_wrap_combo.currentIndexChanged.connect(
+            lambda _index: self.apply_text_engine()
+        )
         self.project_ctrl.initialize_autosave()
 
         # Populate the home screen with any previously-saved recent projects
@@ -469,6 +472,11 @@ class ComicTranslate(ComicTranslateUI):
         this repaints so the drawing at least matches the new engine.
         """
         from core import text_engine
+        from modules.rendering import render
+
+        # Thai word breaking is part of how text is laid out, so it is set
+        # here with the engine; a render already on the page keeps its lines.
+        render.set_thai_segmenter(self.settings_page.get_thai_word_breaker())
 
         try:
             text_engine.set_engine(self.settings_page.get_text_engine())

@@ -535,6 +535,29 @@ def _run_openvino_self_test() -> int:
     return 0
 
 
+def _run_icu_self_test() -> int:
+    """Prove ICU word breaking (Settings › Tools › Thai word breaking) works in
+    this build: icu4py imports, its ICU libraries and data load, and Thai is
+    cut into words.
+
+    Every build workflow runs it against the frozen executable: on Windows the
+    ICU DLLs live in a folder PyInstaller does not find by itself
+    (pyinstaller_hooks/hook-icu4py.py collects it).
+    """
+    try:
+        from modules.rendering.render import icu_words
+
+        text = "ไม่รู้ไม่ได้แล้วล่ะ"
+        words = icu_words(text)
+        if "".join(words) != text or len(words) < 3:
+            print(f"ICU cut {text!r} into {words!r}", file=sys.stderr)
+            return 1
+    except Exception as exc:
+        print(f"{type(exc).__name__}: {exc}", file=sys.stderr)
+        return 2
+    return 0
+
+
 #: The packages the PyTorch OCR engines import: what the full Windows build
 #: exists to carry. Kept beside the probe so the two cannot drift apart.
 OPTIONAL_OCR_PACKAGES = ("torch", "torchvision", "transformers", "easyocr")
@@ -577,4 +600,6 @@ if __name__ == "__main__":
         sys.exit(_run_openvino_self_test())
     if "--optional-ocr-self-test" in sys.argv[1:]:
         sys.exit(_run_optional_ocr_self_test())
+    if "--icu-self-test" in sys.argv[1:]:
+        sys.exit(_run_icu_self_test())
     main()

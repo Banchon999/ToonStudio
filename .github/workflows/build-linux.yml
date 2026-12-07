@@ -39,6 +39,7 @@ jobs:
       - name: Build app with PyInstaller
         run: |
           pyinstaller --noconfirm --clean \
+            --additional-hooks-dir pyinstaller_hooks \
             --name ToonStudio \
             --add-data "resources:resources" \
             --collect-all openvino \
@@ -77,6 +78,13 @@ jobs:
         run: |
           ./dist/ToonStudio/ToonStudio --openvino-self-test
           echo "OpenVINO self-test passed in the frozen bundle"
+
+      # Settings › Tools › Thai word breaking can choose ICU (icu4py, collected
+      # by pyinstaller_hooks/hook-icu4py.py): the frozen app proves it works.
+      - name: Verify ICU word breaking is bundled
+        run: |
+          ./dist/ToonStudio/ToonStudio --icu-self-test
+          echo "ICU self-test passed in the frozen bundle"
 
       - name: Package tarball
         run: |

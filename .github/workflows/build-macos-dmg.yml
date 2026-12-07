@@ -49,6 +49,7 @@ jobs:
       - name: Build app with PyInstaller
         run: |
           pyinstaller --noconfirm --clean --windowed \
+            --additional-hooks-dir pyinstaller_hooks \
             --name ToonStudio \
             --icon resources/icons/icon.icns \
             --osx-bundle-identifier com.comiclabs.toonstudio \
@@ -100,6 +101,9 @@ jobs:
           echo "Skia bundled: $(find dist/ToonStudio.app -name 'skia*.so' -print -quit)"
           dist/ToonStudio.app/Contents/MacOS/ToonStudio --skia-self-test
           echo "Skia runtime self-test passed in the frozen bundle"
+          # ICU word breaking (icu4py) is a choice in Settings › Tools.
+          dist/ToonStudio.app/Contents/MacOS/ToonStudio --icu-self-test
+          echo "ICU self-test passed in the frozen bundle"
 
       # hdiutil ships with macOS, so the DMG needs nothing from Homebrew. The
       # bundle is copied with ditto, which keeps the symlinks PyInstaller lays
@@ -122,6 +126,7 @@ jobs:
           test -L "$mount/Applications"
           codesign --verify --deep --strict "$mount/Toon Studio.app"
           "$mount/Toon Studio.app/Contents/MacOS/ToonStudio" --skia-self-test
+          "$mount/Toon Studio.app/Contents/MacOS/ToonStudio" --icu-self-test
           hdiutil detach "$mount"
           ls -lh dist/ToonStudio-macOS-arm64.dmg
 
