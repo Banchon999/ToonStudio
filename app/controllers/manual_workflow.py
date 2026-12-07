@@ -8,7 +8,7 @@ from PySide6 import QtCore
 from modules.detection.processor import TextBlockDetector
 
 from modules.ocr.processor import OCRProcessor
-from modules.rendering.render import pyside_word_wrap, is_vertical_block, get_best_render_area
+from modules.rendering.render import pyside_word_wrap, is_vertical_block, get_best_render_area, font_size_range
 from modules.translation.processor import Translator
 from modules.utils.common_utils import is_close
 from modules.utils.device import resolve_device
@@ -631,6 +631,8 @@ class ManualWorkflowController:
                     continue
 
                 vertical = is_vertical_block(blk, trg_lng_cd)
+                top, bottom = font_size_range(blk, self.main.blk_list, text_item.font_family,
+                                              rs.min_font_size, rs.max_font_size, rs.auto_font_size)
                 wrap_args = (
                     blk.translation,
                     text_item.font_family,
@@ -643,8 +645,8 @@ class ManualWorkflowController:
                     text_item.underline,
                     text_item.alignment,
                     text_item.direction,
-                    rs.max_font_size,
-                    rs.min_font_size,
+                    top,
+                    bottom,
                     vertical,
                     is_no_space_lang(trg_lng_cd),
                 )

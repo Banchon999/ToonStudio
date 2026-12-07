@@ -82,7 +82,7 @@ class SettingsPage(QtWidgets.QWidget):
             ui.per_class_fonts_checkbox, ui.stitch_detection_checkbox,
             ui.text_segmentation_checkbox, ui.denoise_checkbox,
             ui.skia_text_checkbox, ui.free_models_checkbox,
-            ui.use_style_defaults_checkbox,
+            ui.use_style_defaults_checkbox, ui.auto_font_size_checkbox,
         ]
         for checkbox in checkboxes:
             checkbox.stateChanged.connect(self._mark_settings_dirty)

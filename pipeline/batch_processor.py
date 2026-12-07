@@ -27,7 +27,7 @@ from modules.utils.image_utils import generate_mask, get_smart_text_color
 from modules.utils.text_segmentation import segment_page
 from modules.utils.language_utils import get_language_code, is_no_space_lang
 from modules.utils.translator_utils import get_raw_translation, get_raw_text, format_translations, is_renderable_translation
-from modules.rendering.render import get_best_render_area, pyside_word_wrap, is_vertical_block, font_family_for_block, default_preset_for, render_area, text_position
+from modules.rendering.render import get_best_render_area, pyside_word_wrap, is_vertical_block, font_family_for_block, font_size_range, default_preset_for, render_area, text_position
 from modules.utils.text_presets import apply_to_state as apply_text_preset
 from modules.utils.device import resolve_device
 from modules.utils.glossary import collect_source_text, issue_rows
@@ -623,6 +623,8 @@ class BatchProcessor:
                 # Determine if this block should use vertical rendering
                 vertical = is_vertical_block(blk, trg_lng_cd)
                 blk_font = font_family_for_block(render_settings, blk) or font
+                top, bottom = font_size_range(blk, blk_list, blk_font, min_font_size, max_font_size,
+                                              render_settings.auto_font_size)
 
                 translation, font_size, rendered_width, rendered_height = pyside_word_wrap(
                     translation,
@@ -636,8 +638,8 @@ class BatchProcessor:
                     underline,
                     alignment, 
                     direction, 
-                    max_font_size, 
-                    min_font_size,
+                    top, 
+                    bottom,
                     vertical,
                     is_no_space_lang(trg_lng_cd),
                     return_metrics=True

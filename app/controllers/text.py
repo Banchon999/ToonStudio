@@ -19,7 +19,7 @@ from app.ui.canvas.text.text_item_properties import TextItemProperties
 from core.text_style import full_document_outline
 
 from modules.utils.textblock import TextBlock
-from modules.rendering.render import TextRenderingSettings, manual_wrap, is_vertical_block, pyside_word_wrap, font_family_for_block, default_preset_for, render_area, text_position
+from modules.rendering.render import TextRenderingSettings, manual_wrap, is_vertical_block, pyside_word_wrap, font_family_for_block, font_size_range, default_preset_for, render_area, text_position
 from modules.utils.text_presets import apply_to_state as apply_text_preset
 from app.validation import font_selected
 from app.ui.qt_values import to_qt_layout_direction
@@ -1811,6 +1811,8 @@ class TextController:
 
                         vertical = is_vertical_block(blk, trg_lng_cd)
                         blk_font_family = font_family_for_block(render_settings, blk) or font_family
+                        top, bottom = font_size_range(blk, blk_list, blk_font_family, min_font_size,
+                                                      max_font_size, render_settings.auto_font_size)
                         wrapped, font_size, rendered_width, rendered_height = pyside_word_wrap(
                             translation,
                             blk_font_family,
@@ -1823,8 +1825,8 @@ class TextController:
                             underline,
                             alignment,
                             direction,
-                            max_font_size,
-                            min_font_size,
+                            top,
+                            bottom,
                             vertical,
                             is_no_space_lang(trg_lng_cd),
                             return_metrics=True,
@@ -2019,6 +2021,7 @@ class TextController:
             font_family = self.main.font_dropdown.currentText(),
             min_font_size = int(settings_ui.min_font_spinbox.value()),
             max_font_size = int(settings_ui.max_font_spinbox.value()),
+            auto_font_size = settings_ui.auto_font_size_checkbox.isChecked(),
             color = text_color,
             upper_case = settings_ui.uppercase_checkbox.isChecked(),
             outline = self.main.outline_checkbox.isChecked(),

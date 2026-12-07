@@ -283,6 +283,7 @@ class SettingsPageUI(QtWidgets.QWidget):
         # Text rendering
         self.min_font_spinbox = self.text_rendering_page.min_font_spinbox
         self.max_font_spinbox = self.text_rendering_page.max_font_spinbox
+        self.auto_font_size_checkbox = self.text_rendering_page.auto_font_size_checkbox
         self.font_browser = self.text_rendering_page.font_browser
         self.uppercase_checkbox = self.text_rendering_page.uppercase_checkbox
         self.per_class_fonts_checkbox = self.text_rendering_page.per_class_fonts_checkbox

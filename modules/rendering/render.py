@@ -41,6 +41,9 @@ class TextRenderingSettings:
     # modules.utils.text_presets.TextPreset or absent. Only its look is applied
     # to new text (text_presets.LOOK_FIELDS): the fit already happened.
     default_presets: dict = field(default_factory=dict)
+    # Font size range taken from the original lettering instead of the fixed
+    # min/max above (font_size_range); the fixed range is the fallback.
+    auto_font_size: bool = True
 
 
 def default_preset_for(render_settings: TextRenderingSettings, blk):
@@ -663,6 +666,72 @@ def render_area(blk, blk_list=None) -> Tuple[float, float, float, float]:
             min(bx2, max(x2, ix2)), min(by2, max(y2, iy2)))
 
 
+#: Auto font size range, as shares of the original lettering's line height.
+#: Measured on the Korean test pages at half, normal and double size: a Thai
+#: translation that fits its bubble lands at 0.75–1.4 times the source line
+#: height, so the range leaves room on both sides of that.
+AUTO_MIN_SHARE = 0.45
+AUTO_MAX_SHARE = 1.4
+#: Never smaller than this, whatever the lettering (points).
+AUTO_FLOOR = 4
+
+_line_height_per_point: dict = {}
+
+
+def source_line_height(blk) -> float | None:
+    """Median height of a block's own detected lines (width for vertical text),
+    in page pixels, or None when detection left no lines."""
+    sizes = []
+    vertical = getattr(blk, "direction", "") == "vertical"
+    for line in getattr(blk, "lines", None) or []:
+        try:
+            pts = np.asarray(line, dtype=float).reshape(-1, 2)
+        except (TypeError, ValueError):
+            continue
+        if len(pts) < 2:
+            continue
+        side = np.ptp(pts[:, 0]) if vertical else np.ptp(pts[:, 1])
+        if side > 0:
+            sizes.append(float(side))
+    return float(np.median(sizes)) if sizes else None
+
+
+def _height_per_point(font_family: str) -> float:
+    """Pixel height of one line per point of font size, in this font."""
+    key = font_family or ""
+    if key not in _line_height_per_point:
+        _, height = get_measurer().measure("Ag", TextStyle(font_family=font_family, font_size=100))
+        _line_height_per_point[key] = max(0.1, float(height) / 100.0)
+    return _line_height_per_point[key]
+
+
+def font_size_range(blk, blk_list, font_family: str, min_size: int, max_size: int,
+                    auto: bool = True) -> Tuple[int, int]:
+    """(max, min) point sizes the fit may choose for `blk`.
+
+    A fixed range suits one kind of page only: on a page half the usual width
+    every bubble sat at the minimum and overflowed, at twice the width short
+    lines stopped at the maximum. With `auto` the range follows the original
+    lettering, which scales with the page: the block's own line height, else
+    the median of the page's other blocks, else the fixed range.
+    """
+    if not auto:
+        return max_size, min_size
+    height = source_line_height(blk)
+    if height is None:
+        others = [h for h in (source_line_height(b) for b in blk_list or [] if b is not blk) if h]
+        height = float(np.median(others)) if others else None
+    if height is None:
+        return max_size, min_size
+    per_point = _height_per_point(font_family)
+    # The minimum only matters when nothing larger fits, and a minimum above
+    # the fixed one only turns a tight fit into an overflow (tall lettering in
+    # a small bubble), so it may go lower than the fixed one, never higher.
+    low = max(AUTO_FLOOR, min(min_size, int(round(height * AUTO_MIN_SHARE / per_point))))
+    high = max(low + 1, int(round(height * AUTO_MAX_SHARE / per_point)))
+    return high, low
+
+
 def place_in_area(area, width: float, height: float, alignment) -> Tuple[float, float]:
     """Top-left of a width × height text box in `area`: centred vertically,
     and horizontally as the text is aligned.
@@ -841,6 +910,8 @@ def manual_wrap(
 
         vertical = is_vertical_block(blk, trg_lng_cd)
         blk_font_family = font_family_for_block(render_settings, blk) or font_family
+        top, bottom = font_size_range(blk, main_page.blk_list, blk_font_family, min_font_size,
+                                      init_font_size, getattr(render_settings, "auto_font_size", True))
 
         translation, font_size = pyside_word_wrap(
             translation,
@@ -854,8 +925,8 @@ def manual_wrap(
             underline,
             alignment, 
             direction, 
-            init_font_size, 
-            min_font_size,
+            top, 
+            bottom,
             vertical,
             is_no_space_lang(trg_lng_cd)
         )

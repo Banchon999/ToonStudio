@@ -2829,8 +2829,8 @@ Please select a different tool in Settings.</source>
     </message>
     <message>
         <location filename="../../app/ui/messages.py" line="240"/>
-        <location filename="../../pipeline/batch_processor.py" line="369"/>
-        <location filename="../../pipeline/batch_processor.py" line="421"/>
+        <location filename="../../pipeline/batch_processor.py" line="349"/>
+        <location filename="../../pipeline/batch_processor.py" line="463"/>
         <location filename="../../pipeline/webtoon_batch/chunk.py" line="108"/>
         <source>Unable to connect to the server.
 Please check your internet connection.</source>
@@ -3908,7 +3908,7 @@ Restart now?</source>
         <translation>Anthropic Claude</translation>
     </message>
     <message>
-        <location filename="../../app/ui/settings/settings_ui.py" line="374"/>
+        <location filename="../../app/ui/settings/settings_ui.py" line="375"/>
         <source>Personalization</source>
         <translation>การปรับแต่งส่วนตัว</translation>
     </message>
@@ -3917,42 +3917,42 @@ Restart now?</source>
         <translation type="vanished">บัญชี</translation>
     </message>
     <message>
-        <location filename="../../app/ui/settings/settings_ui.py" line="374"/>
+        <location filename="../../app/ui/settings/settings_ui.py" line="375"/>
         <source>Tools</source>
         <translation>เครื่องมือ</translation>
     </message>
     <message>
-        <location filename="../../app/ui/settings/settings_ui.py" line="374"/>
+        <location filename="../../app/ui/settings/settings_ui.py" line="375"/>
         <source>LLMs</source>
         <translation>โมเดลภาษา (LLM)</translation>
     </message>
     <message>
-        <location filename="../../app/ui/settings/settings_ui.py" line="375"/>
+        <location filename="../../app/ui/settings/settings_ui.py" line="376"/>
         <source>Text Rendering</source>
         <translation>การแสดงผลข้อความ</translation>
     </message>
     <message>
-        <location filename="../../app/ui/settings/settings_ui.py" line="375"/>
+        <location filename="../../app/ui/settings/settings_ui.py" line="376"/>
         <source>Project</source>
         <translation>โปรเจกต์</translation>
     </message>
     <message>
-        <location filename="../../app/ui/settings/settings_ui.py" line="375"/>
+        <location filename="../../app/ui/settings/settings_ui.py" line="376"/>
         <source>Export</source>
         <translation>ส่งออก</translation>
     </message>
     <message>
-        <location filename="../../app/ui/settings/settings_ui.py" line="375"/>
+        <location filename="../../app/ui/settings/settings_ui.py" line="376"/>
         <source>Shortcuts</source>
         <translation>คีย์ลัด</translation>
     </message>
     <message>
-        <location filename="../../app/ui/settings/settings_ui.py" line="376"/>
+        <location filename="../../app/ui/settings/settings_ui.py" line="377"/>
         <source>Advanced</source>
         <translation>ขั้นสูง</translation>
     </message>
     <message>
-        <location filename="../../app/ui/settings/settings_ui.py" line="376"/>
+        <location filename="../../app/ui/settings/settings_ui.py" line="377"/>
         <source>About</source>
         <translation>เกี่ยวกับ</translation>
     </message>
@@ -4722,94 +4722,104 @@ Open or create a project to get started.</source>
         <translation>ขนาดฟอนต์สูงสุด:</translation>
     </message>
     <message>
-        <location filename="../../app/ui/settings/text_rendering_page.py" line="144"/>
+        <location filename="../../app/ui/settings/text_rendering_page.py" line="136"/>
+        <source>Size text from the original lettering</source>
+        <translation>ปรับขนาดตัวอักษรตามตัวหนังสือต้นฉบับ</translation>
+    </message>
+    <message>
+        <location filename="../../app/ui/settings/text_rendering_page.py" line="139"/>
+        <source>Picks each bubble&apos;s font size range from the height of the original letters, so pages of any width come out alike. The sizes below are used only where the original lettering could not be measured.</source>
+        <translation>เลือกช่วงขนาดตัวอักษรของแต่ละบอลลูนจากความสูงของตัวหนังสือต้นฉบับ ภาพจะกว้างแค่ไหนก็ได้ขนาดที่เข้ากัน ขนาดด้านล่างใช้เฉพาะเมื่อวัดตัวหนังสือต้นฉบับไม่ได้</translation>
+    </message>
+    <message>
+        <location filename="../../app/ui/settings/text_rendering_page.py" line="151"/>
         <source>Font:</source>
         <translation>ฟอนต์:</translation>
     </message>
     <message>
-        <location filename="../../app/ui/settings/text_rendering_page.py" line="147"/>
+        <location filename="../../app/ui/settings/text_rendering_page.py" line="154"/>
         <source>Import Font:</source>
         <translation>นำเข้าฟอนต์:</translation>
     </message>
     <message>
-        <location filename="../../app/ui/settings/text_rendering_page.py" line="150"/>
+        <location filename="../../app/ui/settings/text_rendering_page.py" line="157"/>
         <source>Import the Font to use for Rendering Text on Images</source>
         <translation>นำเข้าฟอนต์ที่จะใช้แสดงข้อความบนรูปภาพ</translation>
     </message>
     <message>
-        <location filename="../../app/ui/settings/text_rendering_page.py" line="158"/>
+        <location filename="../../app/ui/settings/text_rendering_page.py" line="165"/>
         <source>Use different fonts for Speech Bubbles and Free Text</source>
         <translation>ใช้ฟอนต์ต่างกันสำหรับฟองคำพูดและข้อความนอกฟอง</translation>
     </message>
     <message>
-        <location filename="../../app/ui/settings/text_rendering_page.py" line="162"/>
+        <location filename="../../app/ui/settings/text_rendering_page.py" line="169"/>
         <source>Speech Bubble Font:</source>
         <translation>ฟอนต์ในฟองคำพูด:</translation>
     </message>
     <message>
-        <location filename="../../app/ui/settings/text_rendering_page.py" line="170"/>
+        <location filename="../../app/ui/settings/text_rendering_page.py" line="177"/>
         <source>Free Text / SFX Font:</source>
         <translation>ฟอนต์ข้อความนอกฟอง / เสียงประกอบ:</translation>
     </message>
     <message>
-        <location filename="../../app/ui/settings/text_rendering_page.py" line="195"/>
+        <location filename="../../app/ui/settings/text_rendering_page.py" line="203"/>
         <source>Render Text in UpperCase</source>
         <translation>แสดงข้อความเป็นตัวพิมพ์ใหญ่ทั้งหมด</translation>
     </message>
     <message>
-        <location filename="../../app/ui/settings/text_rendering_page.py" line="200"/>
+        <location filename="../../app/ui/settings/text_rendering_page.py" line="208"/>
         <source>Default Style for Rendered Text:</source>
         <translation>สไตล์เริ่มต้นของข้อความที่แสดงผล:</translation>
     </message>
     <message>
-        <location filename="../../app/ui/settings/text_rendering_page.py" line="202"/>
+        <location filename="../../app/ui/settings/text_rendering_page.py" line="210"/>
         <source>Always render new text with the colours set here</source>
         <translation>ใช้สีที่กำหนดไว้ตรงนี้กับข้อความใหม่เสมอ</translation>
     </message>
     <message>
-        <location filename="../../app/ui/settings/text_rendering_page.py" line="205"/>
+        <location filename="../../app/ui/settings/text_rendering_page.py" line="213"/>
         <source>When enabled, translated text is rendered with these colours instead of
 whatever the toolbar happens to show (the toolbar follows the selected text).</source>
         <translation>เมื่อเปิดใช้ ข้อความที่แปลแล้วจะแสดงด้วยสีเหล่านี้ แทนที่จะใช้สีที่ค้างอยู่บนแถบเครื่องมือ
 (แถบเครื่องมือจะเปลี่ยนตามข้อความที่เลือกอยู่)</translation>
     </message>
     <message>
-        <location filename="../../app/ui/settings/text_rendering_page.py" line="210"/>
+        <location filename="../../app/ui/settings/text_rendering_page.py" line="218"/>
         <source>Text Colour:</source>
         <translation>สีข้อความ:</translation>
     </message>
     <message>
-        <location filename="../../app/ui/settings/text_rendering_page.py" line="217"/>
+        <location filename="../../app/ui/settings/text_rendering_page.py" line="225"/>
         <source>Outline Colour:</source>
         <translation>สีเส้นขอบ:</translation>
     </message>
     <message>
-        <location filename="../../app/ui/settings/text_rendering_page.py" line="219"/>
+        <location filename="../../app/ui/settings/text_rendering_page.py" line="227"/>
         <source>Width:</source>
         <translation>ความหนา:</translation>
     </message>
     <message>
-        <location filename="../../app/ui/settings/text_rendering_page.py" line="255"/>
+        <location filename="../../app/ui/settings/text_rendering_page.py" line="263"/>
         <source>Default Text Style:</source>
         <translation>สไตล์สำเร็จรูปสำหรับข้อความใหม่:</translation>
     </message>
     <message>
-        <location filename="../../app/ui/settings/text_rendering_page.py" line="259"/>
+        <location filename="../../app/ui/settings/text_rendering_page.py" line="267"/>
         <source>Applied to newly rendered text: colours, outline, extra strokes, shadow, gradient and warp.</source>
         <translation>ใช้กับข้อความที่เรนเดอร์ใหม่: สี เส้นขอบ เส้นขอบเพิ่มเติม เงา ไล่สี และการบิดรูป</translation>
     </message>
     <message>
-        <location filename="../../app/ui/settings/text_rendering_page.py" line="263"/>
+        <location filename="../../app/ui/settings/text_rendering_page.py" line="271"/>
         <source>Speech bubbles:</source>
         <translation>บอลลูนคำพูด:</translation>
     </message>
     <message>
-        <location filename="../../app/ui/settings/text_rendering_page.py" line="267"/>
+        <location filename="../../app/ui/settings/text_rendering_page.py" line="275"/>
         <source>Free text and SFX:</source>
         <translation>ข้อความอิสระและเสียงประกอบ:</translation>
     </message>
     <message>
-        <location filename="../../app/ui/settings/text_rendering_page.py" line="288"/>
+        <location filename="../../app/ui/settings/text_rendering_page.py" line="296"/>
         <source>None</source>
         <translation>ไม่มี</translation>
     </message>
