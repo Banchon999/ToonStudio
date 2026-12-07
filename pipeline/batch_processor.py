@@ -7,6 +7,7 @@ import logging
 import traceback
 import imkit as imk
 import time
+from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 from modules.detection.heuristic_lines.geometry import _is_polygon_line
 from typing import TYPE_CHECKING
@@ -301,6 +302,75 @@ class BatchProcessor:
         except Exception:
             logger.exception("Glossary pre-pass failed; continuing with normal batch")
 
+        # Detection and OCR of the next page run on this thread while the
+        # current page is translated and cleaned: translation waits on the
+        # network (~2 s a page), and LLM OCR does too. One page ahead only —
+        # the CPU steps already use every core, so more would only compete.
+        prefetch = ThreadPoolExecutor(max_workers=1, thread_name_prefix="batch-prefetch")
+        try:
+            self._process_pages(image_list, timestamp, total_images, prefetch)
+        finally:
+            prefetch.shutdown(wait=True, cancel_futures=True)
+
+    def _detect_and_read(self, image_list: List[str], index: int) -> dict:
+        """Read, detect and OCR one page; the part of a page that does not
+        depend on the page before it. Runs on the prefetch thread, which is
+        the only one that touches the detector and the OCR engine."""
+        image_path = image_list[index]
+        settings_page = self.main_page.settings_page
+        source_lang, _target = self.main_page.image_states.languages(image_path)
+        ensure_path_materialized(image_path)
+        image = imk.read_image(image_path)
+        self._ensure_detector(settings_page)
+        blk_list = self._detect_blocks_for_batch(image_list, index, image)
+        self.block_detection.annotate_language_if_auto(image, blk_list, source_lang)
+        result = {"image": image, "blk_list": blk_list, "cached": False, "error": None, "page_mask": None}
+        if blk_list:
+            try:
+                result["cached"] = self._ocr_with_cache(image, blk_list, source_lang, settings_page)
+                result["blk_list"] = sort_blk_list(blk_list, source_lang == 'Japanese')
+            except Exception as e:
+                result["error"] = (e, traceback.format_exc())
+                return result
+            # The text segmentation model needs the page and its boxes, not
+            # the translation, so it runs here too (segment_page answers None
+            # when the model is off, fails, or the page has only plain white
+            # bubbles). Every block with text is handed over: which of them
+            # get cleaned is known only after translation.
+            result["page_mask"] = segment_page(
+                image, settings_page, [b for b in result["blk_list"] if (b.text or "").strip()]
+            )
+        return result
+
+    @staticmethod
+    def _ocr_error_message(e: Exception) -> str:
+        # if it's a connection/network error, give a short message
+        if isinstance(e, requests.exceptions.ConnectionError):
+            return translate("Messages", "Unable to connect to the server.\nPlease check your internet connection.")
+        # if it's an HTTPError, try to pull the "error_description" field
+        if isinstance(e, requests.exceptions.HTTPError):
+            status_code = e.response.status_code if e.response is not None else 500
+            if status_code >= 500:
+                return server_error_text(status_code, context='ocr')
+            try:
+                err_json = e.response.json()
+                if "detail" in err_json and isinstance(err_json["detail"], dict):
+                    return err_json["detail"].get("error_description", str(e))
+                return err_json.get("error_description", str(e))
+            except Exception:
+                return str(e)
+        return str(e)
+
+    def _process_pages(self, image_list: List[str], timestamp: str, total_images: int, prefetch) -> None:
+        pending: dict = {}
+
+        def skipped(i: int) -> bool:
+            return bool(self.main_page.image_states.get_page_state(image_list[i], {}).get('skip', False))
+
+        def ahead(i: int) -> None:
+            if i < total_images and i not in pending and not skipped(i) and not self._is_cancelled():
+                pending[i] = prefetch.submit(self._detect_and_read, image_list, i)
+
         for index, image_path in enumerate(image_list):
             if self._is_cancelled():
                 return
@@ -329,68 +399,40 @@ class BatchProcessor:
                         directory = os.path.dirname(archive_path)
                         archive_bname = os.path.splitext(os.path.basename(archive_path))[0].strip()
 
-            ensure_path_materialized(image_path)
-            image = imk.read_image(image_path)
-
             # skip UI-skipped images
-            state = self.main_page.image_states.get_page_state(image_path, {})
-            if state.get('skip', False):
+            if skipped(index):
+                ensure_path_materialized(image_path)
+                image = imk.read_image(image_path)
                 self.skip_save(directory, timestamp, base_name, extension, archive_bname, image)
                 self.log_skipped_image(directory, timestamp, image_path, "User-skipped")
                 continue
 
-            # Text Block Detection
+            # Text Block Detection and OCR (usually done already, while the
+            # page before was translated)
             self.emit_progress(index, total_images, 1, 10, False)
             if self._is_cancelled():
                 return
-
-            # Use the shared block detector from the handler
-            self._ensure_detector(settings_page)
-
-            blk_list = self._detect_blocks_for_batch(image_list, index, image)
+            ahead(index)
+            prepared = pending.pop(index).result()
+            ahead(index + 1)
+            image, blk_list = prepared["image"], prepared["blk_list"]
 
             self.emit_progress(index, total_images, 2, 10, False)
             if self._is_cancelled():
                 return
 
-            self.block_detection.annotate_language_if_auto(image, blk_list, source_lang)
-
             if blk_list:
-                # Use the shared OCR processor from the handler
-                try:
-                    if self._ocr_with_cache(image, blk_list, source_lang, settings_page):
-                        logger.info("Using cached OCR results for %s", image_path)
-                    rtl = True if source_lang == 'Japanese' else False
-                    blk_list = sort_blk_list(blk_list, rtl)
-
-                except Exception as e:
-                    # if it's a connection/network error, give a short message
-                    if isinstance(e, requests.exceptions.ConnectionError):
-                        err_msg = translate("Messages", "Unable to connect to the server.\nPlease check your internet connection.")
-                    # if it's an HTTPError, try to pull the "error_description" field
-                    elif isinstance(e, requests.exceptions.HTTPError):
-                        status_code = e.response.status_code if e.response is not None else 500
-                        if status_code >= 500:
-                            err_msg = server_error_text(status_code, context='ocr')
-                        else:
-                            try:
-                                err_json = e.response.json()
-                                if "detail" in err_json and isinstance(err_json["detail"], dict):
-                                    err_msg = err_json["detail"].get("error_description", str(e))
-                                else:
-                                    err_msg = err_json.get("error_description", str(e))
-                            except Exception:
-                                err_msg = str(e)
-                    else:
-                        err_msg = str(e)
-
-                    logger.exception(f"OCR processing failed: {err_msg}")
+                if prepared["error"] is not None:
+                    e, full_traceback = prepared["error"]
+                    err_msg = self._ocr_error_message(e)
+                    logger.error("OCR processing failed: %s\n%s", err_msg, full_traceback)
                     reason = f"OCR: {err_msg}"
-                    full_traceback = traceback.format_exc()
                     self.skip_save(directory, timestamp, base_name, extension, archive_bname, image)
                     self.main_page.image_skipped.emit(image_path, "OCR", err_msg)
                     self.log_skipped_image(directory, timestamp, image_path, reason, full_traceback)
                     continue
+                if prepared["cached"]:
+                    logger.info("Using cached OCR results for %s", image_path)
             else:
                 self.skip_save(directory, timestamp, base_name, extension, archive_bname, image)
                 self.main_page.image_skipped.emit(image_path, "Text Blocks", "")
@@ -521,7 +563,7 @@ class BatchProcessor:
                 image, inpaint_blk_list,
                 default_padding=settings_page.get_mask_padding(),
                 bubble_inset=settings_page.get_bubble_inset(),
-                page_text_mask=segment_page(image, settings_page, inpaint_blk_list),
+                page_text_mask=prepared["page_mask"],
             )
             t1 = time.time()
             logger.info("pre-inpaint: mask generated in %.2fs (mask shape=%s)", t1 - t0, getattr(mask, 'shape', None))

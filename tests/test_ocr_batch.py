@@ -64,7 +64,7 @@ def test_a_page_is_read_six_crops_to_a_request(server):
     s = server(_numbered)
     img, blocks = _page(14)
     _engine().process_image(img, blocks)
-    assert s.calls == [OCR_BATCH, OCR_BATCH, 2]
+    assert sorted(s.calls) == [2, OCR_BATCH, OCR_BATCH]
     assert [b.text for b in blocks] == [f"text {i}" for i in range(6)] * 2 + ["text 0", "text 1"]
 
 
@@ -112,3 +112,30 @@ def test_a_missing_key_still_stops_before_any_request(server):
     with pytest.raises(ValueError):
         e.process_image(img, blocks)
     assert s.calls == []
+
+
+def test_batches_are_in_flight_together(monkeypatch):
+    """The requests wait on the network, so a page's batches overlap."""
+    import threading
+    import time
+
+    lock, state = threading.Lock(), {"now": 0, "most": 0}
+
+    def post(url, headers=None, data=None, **kw):
+        n = sum(1 for p in json.loads(data)["messages"][0]["content"] if p["type"] == "image_url")
+        with lock:
+            state["now"] += 1
+            state["most"] = max(state["most"], state["now"])
+        time.sleep(0.2)
+        with lock:
+            state["now"] -= 1
+        body = {"choices": [{"message": {"content": _numbered(n)}}]}
+        return types.SimpleNamespace(status_code=200, text="", json=lambda: body)
+
+    monkeypatch.setattr("modules.ocr.gpt_ocr.requests.post", post)
+    img, blocks = _page(18)
+    started = time.perf_counter()
+    _engine().process_image(img, blocks)
+    assert state["most"] == 3
+    assert time.perf_counter() - started < 0.5, "three batches of 0.2 s ran one after another"
+    assert [b.text for b in blocks] == [f"text {i}" for i in range(6)] * 3

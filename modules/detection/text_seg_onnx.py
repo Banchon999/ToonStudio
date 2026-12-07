@@ -42,6 +42,7 @@ from __future__ import annotations
 import logging
 import os
 import threading
+from collections import OrderedDict
 
 import numpy as np
 from PIL import Image
@@ -65,6 +66,9 @@ TILE_OVERLAP = 0.2
 #: instead of five, and a 2400 px webtoon chunk stays one call.
 SLOW_TILE_ASPECT = 3.0
 
+
+#: Pages whose mask is kept (a webtoon page's is ~16 MB as float32).
+CACHE_PAGES = 2
 logger = logging.getLogger(__name__)
 
 #: ONNX Runtime devices that are real accelerators; anything else (``cpu``,
@@ -125,8 +129,10 @@ class ComicTextSegmenter:
         self._device = None
         self._file_path = None
         self._lock = threading.Lock()
-        self._cache_key = None
-        self._cache_value = None
+        # The last CACHE_PAGES pages' masks, newest last: batch computes the
+        # next page's while the current one is cleaned, and the clean step's
+        # fallback asks again for the current one.
+        self._cache: OrderedDict = OrderedDict()
 
     def initialize(self, device: str = 'cpu') -> None:
         with self._lock:
@@ -138,8 +144,7 @@ class ComicTextSegmenter:
             self.session = self._make_runner(file_path, device)
             self._file_path = file_path
             self._device = device
-            self._cache_key = None
-            self._cache_value = None
+            self._cache.clear()
 
     @staticmethod
     def _make_runner(file_path: str, device: str):
@@ -244,20 +249,22 @@ class ComicTextSegmenter:
 
     def peek(self, image: np.ndarray) -> np.ndarray | None:
         """The cached mask for this page, without computing one."""
+        key = self._key(image)
         with self._lock:
-            if self._cache_key is not None and self._key(image) == self._cache_key:
-                return self._cache_value
-        return None
+            return self._cache.get(key)
 
     def segment_cached(self, image: np.ndarray) -> np.ndarray:
         key = self._key(image)
         with self._lock:
-            if key == self._cache_key:
-                return self._cache_value
+            if key in self._cache:
+                self._cache.move_to_end(key)
+                return self._cache[key]
         value = self.segment(image)
         with self._lock:
-            self._cache_key = key
-            self._cache_value = value
+            self._cache[key] = value
+            self._cache.move_to_end(key)
+            while len(self._cache) > CACHE_PAGES:
+                self._cache.popitem(last=False)
         return value
 
 
